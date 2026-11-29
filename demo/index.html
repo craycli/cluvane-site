@@ -1,0 +1,860 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230f6b55'/%3E%3Cpath d='M8 11h10M8 16h16M8 21h8' stroke='white' stroke-width='2.6' stroke-linecap='round'/%3E%3Ccircle cx='23' cy='21' r='2.8' fill='%23ffd95a'/%3E%3C/svg%3E">
+<title>Is it still working?</title>
+<meta name="description" content="A Cluvane demo: a monitor for scheduled jobs and data feeds that tells a quiet day apart from a broken check. Runs on made-up data.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500..800&family=Geist:wght@400..600&family=Geist+Mono:wght@400;500&display=swap">
+<style>
+/* Layout: control-room page in the Cluvane site's look. Short hero with a live status sentence, then a two-column
+   console: watched items on the left, a sticky "try it" panel and phone on the right. Explainer and activity log below.
+   Single light look by choice, matching cluvanetech.com: every color is set explicitly. */
+:root {
+  color-scheme: light;
+  --bg: #f6f8f7;
+  --bg-2: #edf2ef;
+  --surface: #ffffff;
+  --ink: #0c1814;
+  --ink-2: #24352f;
+  --muted: #5a6b64;
+  --line: #e0e7e3;
+  --line-2: #cfd9d4;
+  --accent: #0f6b55;
+  --accent-2: #12886b;
+  --accent-soft: #e2f1eb;
+  --mint: #7fe0bd;
+  --flag: #ffd95a;
+  /* status */
+  --ok: #18865a;   --ok-soft: #e0f4ea;
+  --quiet: #3a6888; --quiet-soft: #e5eef5;
+  --warn: #a8610a; --warn-soft: #fcf0dd;
+  --fail: #c2412d; --fail-soft: #fdebe7;
+  --idle: #c9d3ce;
+  /* phone */
+  --night: #0a1511;
+  --night-2: #13241e;
+  --night-3: #1b3029;
+  --night-ink: #e9f3ef;
+  --night-muted: #a7bab2;
+  --shadow-sm: 0 1px 2px rgba(12,24,20,.06), 0 2px 6px rgba(12,24,20,.04);
+  --shadow-lg: 0 2px 4px rgba(12,24,20,.04), 0 24px 60px -20px rgba(12,40,32,.28);
+  --f-display: "Bricolage Grotesque", "Helvetica Neue", Arial, sans-serif;
+  --f-body: "Geist", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --f-mono: "Geist Mono", ui-monospace, "SFMono-Regular", Menlo, monospace;
+  --r-lg: 20px;
+  --r-md: 14px;
+  --r-sm: 8px;
+}
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+body {
+  margin: 0; background: var(--bg); color: var(--ink);
+  font-family: var(--f-body); font-size: 1rem; line-height: 1.55;
+  -webkit-font-smoothing: antialiased; overflow-x: clip;
+}
+.wrap {
+  max-width: 78rem; margin: 0 auto;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+}
+@media (min-width: 720px) {
+  .wrap { padding-left: max(36px, env(safe-area-inset-left, 0px)); padding-right: max(36px, env(safe-area-inset-right, 0px)); }
+}
+h1, h2, h3 { font-family: var(--f-display); margin: 0; letter-spacing: -0.025em; text-wrap: balance; color: var(--ink); }
+p { margin: 0; }
+a { color: var(--accent); }
+button { font: inherit; color: inherit; }
+:focus-visible { outline: 2px solid var(--accent-2); outline-offset: 3px; border-radius: 6px; }
+.mono { font-family: var(--f-mono); }
+.tnum { font-variant-numeric: tabular-nums; }
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+.eyebrow { font-size: .75rem; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
+
+/* ---------- top bar ---------- */
+body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-area-inset-top, 0px); z-index: 60; background: rgba(246,248,247,.92); }
+.top {
+  position: sticky; top: env(safe-area-inset-top, 0px); z-index: 50;
+  background: rgba(246,248,247,.8); backdrop-filter: saturate(160%) blur(14px); -webkit-backdrop-filter: saturate(160%) blur(14px);
+  border-bottom: 1px solid var(--line);
+}
+.top .wrap { display: flex; align-items: center; justify-content: space-between; gap: 1rem; height: 3.5rem; }
+.brand { display: flex; align-items: center; gap: .55rem; text-decoration: none; color: var(--ink); font-family: var(--f-display); font-weight: 700; font-size: 1.05rem; letter-spacing: -0.02em; }
+.brand span { color: var(--muted); font-weight: 500; }
+.demo-tag { display: inline-flex; align-items: center; gap: .45rem; font-size: .8rem; font-weight: 500; color: var(--ink-2); background: var(--surface); border: 1px solid var(--line); border-radius: 999px; padding: .25rem .75rem; white-space: nowrap; }
+.demo-tag i { width: .45rem; height: .45rem; border-radius: 50%; background: var(--flag); box-shadow: 0 0 0 3px rgba(255,217,90,.35); }
+@media (max-width: 460px) { .brand span { display: none; } }
+
+/* ---------- hero ---------- */
+.hero { position: relative; isolation: isolate; padding-block: 3rem 2rem; }
+.hero::before {
+  content: ""; position: absolute; inset: -3.5rem 0 0; z-index: -1;
+  background:
+    radial-gradient(50rem 22rem at 88% 0%, rgba(127,224,189,.32), transparent 60%),
+    radial-gradient(34rem 20rem at 0% 20%, rgba(255,217,90,.18), transparent 60%),
+    linear-gradient(180deg, var(--bg) 0%, var(--bg-2) 100%);
+  -webkit-mask-image: linear-gradient(180deg, #000 60%, transparent 100%);
+  mask-image: linear-gradient(180deg, #000 60%, transparent 100%);
+}
+.hero-grid { display: grid; gap: 2rem; align-items: end; }
+@media (min-width: 980px) { .hero-grid { grid-template-columns: 1.15fr 1fr; gap: 3rem; } }
+.hero-copy { display: grid; gap: 1rem; min-width: 0; }
+.hero h1 { font-size: clamp(2.4rem, 5.6vw, 4rem); line-height: 1.02; font-weight: 750; letter-spacing: -0.035em; }
+.hero h1 .hl { position: relative; white-space: nowrap; z-index: 0; }
+.hero h1 .hl::after { content: ""; position: absolute; left: -.05em; right: -.05em; bottom: .06em; height: .3em; background: var(--flag); z-index: -1; border-radius: 3px; transform: skewX(-8deg); }
+.hero-sub { font-size: 1.15rem; color: var(--muted); max-width: 36rem; }
+
+.overall {
+  display: grid; gap: .9rem; min-width: 0;
+  background: var(--surface); border: 1px solid var(--line); border-radius: var(--r-lg);
+  padding: 1.1rem 1.25rem; box-shadow: var(--shadow-sm);
+}
+.overall-head { display: flex; align-items: center; gap: .8rem; }
+.beacon { flex: none; width: 2.4rem; height: 2.4rem; border-radius: 50%; display: grid; place-items: center; background: var(--ok-soft); color: var(--ok); transition: background .3s, color .3s; }
+.beacon::before { content: ""; width: .8rem; height: .8rem; border-radius: 50%; background: currentColor; box-shadow: 0 0 0 0 currentColor; animation: pulse 2.4s ease-out infinite; }
+.overall[data-level="attention"] .beacon { background: var(--fail-soft); color: var(--fail); }
+.overall[data-level="quiet"] .beacon { background: var(--ok-soft); color: var(--ok); }
+@keyframes pulse { 0% { box-shadow: 0 0 0 0 color-mix(in srgb, currentColor 45%, transparent); } 70%,100% { box-shadow: 0 0 0 .7rem transparent; } }
+.overall-title { font-family: var(--f-display); font-weight: 700; font-size: 1.2rem; letter-spacing: -0.02em; line-height: 1.2; }
+.overall-sub { font-size: .88rem; color: var(--muted); }
+.counts { display: flex; flex-wrap: wrap; gap: .4rem; }
+.count { display: inline-flex; align-items: center; gap: .4rem; font-size: .8rem; font-weight: 500; border-radius: 999px; padding: .2rem .65rem; background: var(--bg); border: 1px solid var(--line); color: var(--ink-2); }
+.count b { font-family: var(--f-mono); font-weight: 500; }
+.count i { width: .5rem; height: .5rem; border-radius: 50%; }
+
+/* ---------- console ---------- */
+.console { display: grid; gap: 1.25rem; padding-block: .5rem 3rem; }
+@media (min-width: 980px) {
+  .console { grid-template-columns: minmax(0, 1fr) 21.5rem; gap: 2rem; align-items: start; }
+  .side { position: sticky; top: calc(env(safe-area-inset-top, 0px) + 4.5rem); display: grid; gap: 1.25rem; }
+}
+@media (max-width: 979px) {
+  .side { display: contents; }
+  .sim { order: 1; }
+  .board { order: 2; }
+  .phone-col { order: 3; }
+}
+.board { display: grid; gap: 1rem; min-width: 0; }
+.board-head { display: flex; align-items: baseline; justify-content: space-between; gap: 1rem; flex-wrap: wrap; }
+.board-head h2 { font-size: 1.35rem; }
+.legend { display: flex; flex-wrap: wrap; gap: .35rem .9rem; font-size: .78rem; color: var(--muted); }
+.legend span { display: inline-flex; align-items: center; gap: .35rem; }
+.legend .tk { width: .5rem; height: .85rem; flex: none; }
+
+.cards { display: grid; gap: 1rem; }
+@media (min-width: 640px) { .cards { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+
+.card {
+  --tone: var(--ok); --tone-soft: var(--ok-soft);
+  position: relative; display: grid; gap: .85rem; align-content: start; min-width: 0;
+  background: var(--surface); border: 1px solid var(--line); border-radius: var(--r-md);
+  padding: 1rem 1.1rem 1.05rem; box-shadow: var(--shadow-sm);
+  transition: border-color .3s, box-shadow .3s, transform .3s;
+}
+.card[data-status="quiet"] { --tone: var(--quiet); --tone-soft: var(--quiet-soft); }
+.card[data-status="late"], .card[data-status="empty"] { --tone: var(--warn); --tone-soft: var(--warn-soft); border-color: color-mix(in srgb, var(--warn) 45%, var(--line)); }
+.card[data-status="checkfail"] { --tone: var(--fail); --tone-soft: var(--fail-soft); border: 1px dashed var(--fail); background:
+  repeating-linear-gradient(135deg, rgba(194,65,45,.045) 0 8px, transparent 8px 16px), var(--surface); }
+.card.flash { animation: flash 1.2s ease-out; }
+@keyframes flash { 0% { box-shadow: 0 0 0 0 color-mix(in srgb, var(--tone) 55%, transparent), var(--shadow-sm); } 100% { box-shadow: 0 0 0 14px transparent, var(--shadow-sm); } }
+.card-top { display: flex; align-items: flex-start; gap: .75rem; }
+.ico { flex: none; width: 2.2rem; height: 2.2rem; border-radius: 10px; display: grid; place-items: center; background: var(--bg-2); color: var(--ink-2); }
+.card-title { min-width: 0; flex: 1; }
+.card-title h3 { font-size: 1.02rem; font-weight: 650; letter-spacing: -0.015em; line-height: 1.25; }
+.card-title p { font-size: .8rem; color: var(--muted); margin-top: .1rem; }
+.pill {
+  flex: none; display: inline-flex; align-items: center; gap: .35rem; white-space: nowrap;
+  font-size: .74rem; font-weight: 600; border-radius: 999px; padding: .2rem .6rem;
+  background: var(--tone-soft); color: var(--tone);
+}
+.pill::before { content: ""; width: .45rem; height: .45rem; border-radius: 50%; background: currentColor; }
+.card[data-status="quiet"] .pill::before { background: transparent; border: 1.5px solid currentColor; width: .5rem; height: .5rem; }
+.card[data-status="checkfail"] .pill::before { border-radius: 2px; transform: rotate(45deg); }
+.detail { font-size: .88rem; color: var(--ink-2); line-height: 1.45; }
+.card:not([data-status="ok"]) .detail { color: var(--ink); }
+.detail .why { display: block; margin-top: .3rem; font-size: .8rem; color: var(--tone); font-weight: 500; }
+.facts { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .5rem; margin: 0; padding-top: .7rem; border-top: 1px solid var(--line); }
+.facts div { min-width: 0; }
+.facts dt { font-size: .68rem; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); }
+.facts dd { margin: .1rem 0 0; font-size: .84rem; font-weight: 500; font-variant-numeric: tabular-nums; line-height: 1.3; }
+.facts dd small { display: block; font-size: .74rem; color: var(--muted); font-weight: 400; }
+.facts dd.bad { color: var(--fail); }
+.hb { display: grid; gap: .35rem; }
+.hb-label { display: flex; justify-content: space-between; font-size: .72rem; color: var(--muted); }
+.ticks { display: grid; grid-template-columns: repeat(36, minmax(0, 1fr)); gap: 2px; height: 1.15rem; }
+.tk { border-radius: 2px; background: var(--idle); }
+.tk.ok { background: var(--ok); }
+.tk.nochange { background: var(--surface); box-shadow: inset 0 0 0 1.5px var(--ok); }
+.tk.warn { background: var(--warn); }
+.tk.fail { background: repeating-linear-gradient(135deg, var(--fail) 0 2px, var(--fail-soft) 2px 4px); box-shadow: inset 0 0 0 1px var(--fail); }
+.tk.new { animation: tick-in .5s ease-out; }
+@keyframes tick-in { from { transform: scaleY(.2); opacity: .2; } to { transform: none; opacity: 1; } }
+
+/* ---------- simulate panel ---------- */
+.sim {
+  display: grid; gap: .9rem; min-width: 0;
+  background: var(--surface); border: 1px solid var(--line); border-radius: var(--r-lg);
+  padding: 1.1rem; box-shadow: var(--shadow-lg);
+}
+.sim h2 { font-size: 1.15rem; }
+.sim > p { font-size: .85rem; color: var(--muted); }
+.scen { display: grid; gap: .5rem; }
+.scen button {
+  display: grid; grid-template-columns: auto 1fr; gap: .1rem .7rem; align-items: center; text-align: left;
+  background: var(--bg); border: 1px solid var(--line); border-radius: 12px; padding: .65rem .8rem; cursor: pointer;
+  transition: border-color .15s, background .15s, transform .15s;
+}
+.scen button:hover:not(:disabled) { border-color: var(--ink-2); background: var(--surface); transform: translateY(-1px); }
+.scen button:disabled { cursor: not-allowed; opacity: .45; }
+.scen .sw { grid-row: span 2; width: 1.9rem; height: 1.9rem; border-radius: 8px; display: grid; place-items: center; }
+.scen b { font-weight: 600; font-size: .92rem; }
+.scen small { font-size: .78rem; color: var(--muted); line-height: 1.35; }
+.run { display: grid; gap: .7rem; }
+.run[hidden] { display: none; }
+.steps { list-style: none; margin: 0; padding: 0; display: grid; gap: .1rem; }
+.steps li { display: grid; grid-template-columns: 1.2rem 1fr auto; gap: .55rem; align-items: center; font-size: .85rem; color: var(--muted); padding: .3rem 0; }
+.steps li .dot { width: .7rem; height: .7rem; border-radius: 50%; border: 1.5px solid var(--line-2); justify-self: center; }
+.steps li.done { color: var(--ink-2); }
+.steps li.done .dot { background: var(--accent-2); border-color: var(--accent-2); }
+.steps li.now { color: var(--ink); font-weight: 600; }
+.steps li.now .dot { border-color: var(--accent-2); box-shadow: 0 0 0 3px var(--accent-soft); animation: blink 1s ease-in-out infinite; }
+.steps li time { font-family: var(--f-mono); font-size: .74rem; color: var(--muted); font-weight: 400; }
+@keyframes blink { 50% { background: var(--accent-soft); } }
+.run-foot { display: flex; align-items: center; justify-content: space-between; gap: .75rem; flex-wrap: wrap; font-size: .8rem; color: var(--muted); }
+.btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: .45rem; white-space: nowrap;
+  font-weight: 600; font-size: .86rem; border-radius: 999px; padding: .5rem .95rem; cursor: pointer;
+  border: 1px solid var(--line-2); background: var(--surface); color: var(--ink); text-decoration: none;
+  transition: border-color .15s, transform .15s, box-shadow .15s;
+}
+.btn:hover { border-color: var(--ink-2); }
+.btn-dark { background: var(--ink); color: #fff; border-color: var(--ink); box-shadow: 0 8px 20px -10px rgba(12,24,20,.55); }
+.btn-dark:hover { transform: translateY(-1px); border-color: var(--ink); }
+.sim-note { font-size: .76rem; color: var(--muted); border-top: 1px solid var(--line); padding-top: .7rem; }
+
+/* ---------- phone ---------- */
+.phone-col { display: grid; gap: .6rem; justify-items: center; min-width: 0; }
+.phone-cap { font-size: .78rem; color: var(--muted); text-align: center; }
+.phone {
+  position: relative; width: min(100%, 20rem); height: 30rem;
+  background: #050b09; border-radius: 2.6rem; padding: .55rem;
+  box-shadow: 0 0 0 1.5px #2a3a34, var(--shadow-lg);
+}
+.screen { position: relative; height: 100%; border-radius: 2.1rem; overflow: hidden; background: var(--night); color: var(--night-ink); display: flex; flex-direction: column; }
+.notch { position: absolute; top: .55rem; left: 50%; transform: translateX(-50%); width: 5.6rem; height: 1.45rem; border-radius: 999px; background: #000; z-index: 4; }
+.sbar { display: flex; justify-content: space-between; align-items: center; padding: .7rem 1.4rem .2rem; font-size: .72rem; font-weight: 600; font-variant-numeric: tabular-nums; }
+.sbar .bars { display: inline-flex; gap: 2px; align-items: flex-end; }
+.sbar .bars i { width: 3px; background: var(--night-ink); border-radius: 1px; }
+.chat-head { display: flex; align-items: center; gap: .6rem; padding: .6rem 1rem .65rem; border-bottom: 1px solid var(--night-3); }
+.avatar { width: 2rem; height: 2rem; border-radius: 50%; background: var(--accent); display: grid; place-items: center; flex: none; }
+.chat-head b { display: block; font-size: .88rem; font-weight: 600; line-height: 1.2; }
+.chat-head small { font-size: .7rem; color: var(--night-muted); }
+.msgs { flex: 1; overflow-y: auto; padding: .8rem .75rem 1rem; display: flex; flex-direction: column; gap: .5rem; scrollbar-width: none; }
+.msgs::-webkit-scrollbar { display: none; }
+.day { align-self: center; font-size: .66rem; color: var(--night-muted); background: var(--night-2); border-radius: 999px; padding: .1rem .6rem; margin-block: .2rem; }
+.msg { align-self: flex-start; max-width: 92%; background: var(--night-2); border: 1px solid var(--night-3); border-radius: .3rem 1rem 1rem 1rem; padding: .5rem .7rem .4rem; font-size: .8rem; line-height: 1.4; }
+.msg.new { animation: msg-in .45s cubic-bezier(.2,.9,.3,1.2); }
+@keyframes msg-in { from { transform: translateY(10px) scale(.97); opacity: 0; } to { transform: none; opacity: 1; } }
+.msg .tag { display: inline-flex; align-items: center; gap: .35rem; font-size: .66rem; font-weight: 600; letter-spacing: .05em; text-transform: uppercase; margin-bottom: .15rem; }
+.msg .tag::before { content: ""; width: .45rem; height: .45rem; border-radius: 50%; background: currentColor; }
+.msg.alert { border-color: rgba(240,120,100,.45); }
+.msg.alert .tag { color: #ff9c88; }
+.msg.warn .tag { color: #ffc96b; }
+.msg.warn { border-color: rgba(255,201,107,.35); }
+.msg.recover .tag { color: var(--mint); }
+.msg.summary .tag { color: var(--night-muted); }
+.msg strong { display: block; font-weight: 600; }
+.msg p { color: #cfe0d9; }
+.msg time { display: block; text-align: right; font-size: .62rem; color: var(--night-muted); margin-top: .15rem; font-variant-numeric: tabular-nums; }
+.banner {
+  position: absolute; left: .5rem; right: .5rem; top: .45rem; z-index: 5;
+  background: rgba(36,52,46,.92); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);
+  border-radius: 1.1rem; padding: .6rem .75rem; display: flex; gap: .6rem; align-items: flex-start;
+  color: var(--night-ink); box-shadow: 0 10px 30px rgba(0,0,0,.45);
+  transform: translateY(-130%); transition: transform .45s cubic-bezier(.2,.9,.3,1.15);
+}
+.banner.show { transform: none; }
+.banner .avatar { width: 1.75rem; height: 1.75rem; border-radius: 7px; }
+.banner div { min-width: 0; }
+.banner b { display: block; font-size: .76rem; line-height: 1.3; }
+.banner span { display: block; font-size: .74rem; color: #cfe0d9; line-height: 1.35; overflow: hidden; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; }
+.banner small { font-size: .62rem; color: var(--night-muted); text-transform: uppercase; letter-spacing: .05em; }
+
+/* page-level push (when the phone is off screen) */
+.push {
+  position: fixed; z-index: 70;
+  top: calc(env(safe-area-inset-top, 0px) + .6rem);
+  left: max(12px, env(safe-area-inset-left, 0px)); right: max(12px, env(safe-area-inset-right, 0px));
+  margin-inline: auto; max-width: 26rem;
+  background: rgba(19,36,30,.96); color: var(--night-ink); border-radius: 1.1rem; padding: .7rem .85rem;
+  display: flex; gap: .65rem; align-items: flex-start; box-shadow: 0 16px 40px -8px rgba(0,0,0,.45);
+  transform: translateY(calc(-100% - 2rem - env(safe-area-inset-top, 0px))); transition: transform .45s cubic-bezier(.2,.9,.3,1.15);
+  cursor: pointer; border: 0; text-align: left; width: auto;
+}
+.push.show { transform: none; }
+.push .avatar { width: 2rem; height: 2rem; border-radius: 8px; }
+.push b { display: block; font-size: .85rem; }
+.push span { display: block; font-size: .8rem; color: #cfe0d9; line-height: 1.4; }
+.push small { font-size: .66rem; color: var(--night-muted); text-transform: uppercase; letter-spacing: .05em; }
+
+/* ---------- explainer ---------- */
+.section { padding-block: 3rem; border-top: 1px solid var(--line); }
+.section-head { display: grid; gap: .5rem; max-width: 42rem; margin-bottom: 1.75rem; }
+.section-head h2 { font-size: clamp(1.6rem, 3.4vw, 2.2rem); line-height: 1.1; }
+.section-head p { color: var(--muted); font-size: 1.05rem; }
+.versus { display: grid; gap: 1rem; }
+@media (min-width: 760px) { .versus { grid-template-columns: 1fr 1fr; } }
+.vs {
+  display: grid; gap: .7rem; align-content: start; min-width: 0;
+  border-radius: var(--r-lg); padding: 1.3rem 1.4rem; border: 1px solid var(--line); background: var(--surface);
+}
+.vs.broken { border: 1px dashed var(--fail); background: repeating-linear-gradient(135deg, rgba(194,65,45,.04) 0 8px, transparent 8px 16px), var(--surface); }
+.vs-head { display: flex; align-items: center; gap: .6rem; }
+.vs h3 { font-size: 1.2rem; }
+.vs p { color: var(--ink-2); font-size: .96rem; }
+.vs .say { font-family: var(--f-mono); font-size: .8rem; background: var(--bg); border: 1px solid var(--line); border-radius: var(--r-sm); padding: .55rem .7rem; color: var(--ink-2); }
+.badge { display: inline-flex; align-items: center; gap: .35rem; font-size: .74rem; font-weight: 600; border-radius: 999px; padding: .2rem .6rem; }
+.how { display: grid; gap: 1rem; margin-top: 2rem; }
+@media (min-width: 760px) { .how { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+.how div { display: grid; gap: .35rem; align-content: start; min-width: 0; }
+.how h3 { font-size: 1.02rem; font-weight: 650; }
+.how p { font-size: .92rem; color: var(--muted); }
+
+/* ---------- activity ---------- */
+.log { list-style: none; margin: 0; padding: 0; display: grid; background: var(--surface); border: 1px solid var(--line); border-radius: var(--r-lg); overflow: hidden; }
+.log li { display: grid; grid-template-columns: 6.2rem 1.4rem minmax(0, 1fr); gap: .75rem; align-items: start; padding: .8rem 1.1rem; border-top: 1px solid var(--line); }
+.log li:first-child { border-top: 0; }
+.log li.new { animation: row-in .8s ease-out; }
+@keyframes row-in { from { background: var(--flag); } to { background: transparent; } }
+.log time { font-family: var(--f-mono); font-size: .76rem; color: var(--muted); padding-top: .15rem; font-variant-numeric: tabular-nums; }
+.log .k { width: 1.4rem; height: 1.4rem; border-radius: 50%; display: grid; place-items: center; }
+.log .k::before { content: ""; width: .5rem; height: .5rem; border-radius: 50%; background: currentColor; }
+.log .k.alert { background: var(--fail-soft); color: var(--fail); }
+.log .k.warn { background: var(--warn-soft); color: var(--warn); }
+.log .k.recover { background: var(--ok-soft); color: var(--ok); }
+.log .k.hidden, .log .k.fix, .log .k.summary { background: var(--bg-2); color: var(--muted); }
+.log .k.hidden::before { background: transparent; border: 1.5px dashed currentColor; width: .6rem; height: .6rem; }
+.log b { font-weight: 600; font-size: .92rem; }
+.log p { font-size: .86rem; color: var(--muted); }
+.log .sent { display: inline-block; margin-left: .35rem; font-size: .72rem; color: var(--accent); font-weight: 500; }
+@media (max-width: 520px) {
+  .log li { grid-template-columns: 1.4rem minmax(0, 1fr); }
+  .log time { grid-column: 2; grid-row: 1; padding: 0; }
+  .log .k { grid-row: 1 / span 2; }
+  .log li > div { grid-column: 2; }
+}
+
+/* ---------- footer cta ---------- */
+.cta { padding-block: 1rem 4rem; }
+.cta-card { display: grid; gap: 1.25rem; background: var(--night); color: var(--night-ink); border-radius: var(--r-lg); padding: 2rem 1.5rem; }
+@media (min-width: 820px) { .cta-card { grid-template-columns: 1.4fr 1fr; align-items: center; padding: 2.5rem; } }
+.cta-card h2 { color: var(--night-ink); font-size: clamp(1.5rem, 3vw, 2rem); line-height: 1.1; }
+.cta-card p { color: var(--night-muted); margin-top: .6rem; max-width: 34rem; }
+.mail { display: flex; flex-wrap: wrap; gap: .6rem; align-items: center; }
+.mail code { font-family: var(--f-mono); font-size: .95rem; background: var(--night-2); border: 1px solid var(--night-3); border-radius: 999px; padding: .55rem 1rem; color: var(--night-ink); user-select: all; }
+.mail .btn { background: var(--mint); border-color: var(--mint); color: var(--night); }
+.foot { font-size: .8rem; color: var(--muted); padding-block: 0 2.5rem; display: flex; flex-wrap: wrap; gap: .5rem 1.5rem; justify-content: space-between; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+}
+</style>
+</head>
+<body>
+
+
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="https://cluvanetech.com">
+      <svg width="26" height="26" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="8" fill="#0f6b55"/><path d="M8 11h10M8 16h16M8 21h8" stroke="#fff" stroke-width="2.6" stroke-linecap="round"/><circle cx="23" cy="21" r="2.8" fill="#ffd95a"/></svg>
+      Cluvane <span>Technologies</span>
+    </a>
+    <span class="demo-tag"><i></i>Demo · made-up data</span>
+  </div>
+</header>
+
+<main>
+  <section class="hero">
+    <div class="wrap hero-grid">
+      <div class="hero-copy">
+        <span class="eyebrow">Monitoring demo</span>
+        <h1>Is it <span class="hl">still working?</span></h1>
+        <p class="hero-sub">Your exports, feeds and backups run while nobody's looking. This monitor checks each one on schedule, tells you when something is late, empty or broken, and tells you again when it's fixed. It never mistakes a quiet day for a working check.</p>
+      </div>
+      <div class="overall" id="overall" data-level="ok" aria-live="polite">
+        <div class="overall-head">
+          <span class="beacon" aria-hidden="true"></span>
+          <div>
+            <div class="overall-title" id="overall-title">Everything is running.</div>
+            <div class="overall-sub" id="overall-sub">Harbor &amp; Pine Supply · 6 things watched</div>
+          </div>
+        </div>
+        <div class="counts" id="counts"></div>
+      </div>
+    </div>
+  </section>
+
+  <div class="wrap console">
+    <section class="board" aria-labelledby="board-h">
+      <div class="board-head">
+        <h2 id="board-h">What we're watching</h2>
+        <div class="legend" aria-label="Check history key">
+          <span><i class="tk ok"></i>New data</span>
+          <span><i class="tk nochange"></i>Checked, nothing new</span>
+          <span><i class="tk warn"></i>Problem found</span>
+          <span><i class="tk fail"></i>Check couldn't run</span>
+        </div>
+      </div>
+      <div class="cards" id="cards"></div>
+    </section>
+
+    <aside class="side">
+      <section class="sim" aria-labelledby="sim-h">
+        <h2 id="sim-h">Make something go wrong</h2>
+        <p>Pick a problem. Watch the monitor catch it, send an alert, then confirm the fix. Takes about 30 seconds.</p>
+        <div class="scen" id="scen">
+          <button type="button" id="sc-checkfail" data-scenario="checkfail">
+            <span class="sw" style="background:var(--fail-soft);color:var(--fail)"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M2 8h3l1.5-3 3 6L11 8h3"/><path d="M3 13 13 3"/></svg></span>
+            <b>Break the check</b>
+            <small>The price feed loses its login after an update</small>
+          </button>
+          <button type="button" id="sc-empty" data-scenario="empty">
+            <span class="sw" style="background:var(--warn-soft);color:var(--warn)"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M4 1.5h5L12.5 5v9.5h-8.5z"/><path d="M9 1.5V5h3.5"/></svg></span>
+            <b>Send an empty file</b>
+            <small>The sales export arrives with 0 rows</small>
+          </button>
+          <button type="button" id="sc-late" data-scenario="late">
+            <span class="sw" style="background:var(--warn-soft);color:var(--warn)"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="8" cy="8" r="6.2"/><path d="M8 4.5V8l2.5 1.5"/></svg></span>
+            <b>Make the backup late</b>
+            <small>Last night's backup doesn't finish on time</small>
+          </button>
+        </div>
+        <div class="run" id="run" hidden>
+          <ol class="steps" id="steps"></ol>
+          <div class="run-foot">
+            <span id="next-check" class="tnum">Next check in 5s</span>
+            <button type="button" class="btn" id="fix-now">Fix it now</button>
+          </div>
+        </div>
+        <p class="sim-note">In this demo everything is checked every 5 seconds. For a real business, each check runs on the schedule that job needs.</p>
+      </section>
+
+      <div class="phone-col">
+        <div class="phone" id="phone" aria-label="Phone showing alert messages">
+          <div class="screen">
+            <div class="notch"></div>
+            <div class="banner" id="banner" aria-hidden="true">
+              <span class="avatar"><svg width="14" height="14" viewBox="0 0 32 32"><path d="M8 11h10M8 16h16M8 21h8" stroke="#fff" stroke-width="3.4" stroke-linecap="round"/></svg></span>
+              <div><small>Ops alerts · now</small><b id="banner-t"></b><span id="banner-b"></span></div>
+            </div>
+            <div class="sbar"><span id="clock" class="tnum">9:41</span><span class="bars"><i style="height:4px"></i><i style="height:6px"></i><i style="height:8px"></i><i style="height:10px"></i></span></div>
+            <div class="chat-head">
+              <span class="avatar"><svg width="16" height="16" viewBox="0 0 32 32"><path d="M8 11h10M8 16h16M8 21h8" stroke="#fff" stroke-width="3" stroke-linecap="round"/><circle cx="23" cy="21" r="2.8" fill="#ffd95a"/></svg></span>
+              <div><b>Ops alerts</b><small>Harbor &amp; Pine · also sent by email</small></div>
+            </div>
+            <div class="msgs" id="msgs" aria-live="polite"></div>
+          </div>
+        </div>
+        <p class="phone-cap">Alerts go to the chat app or email you already use.</p>
+      </div>
+    </aside>
+  </div>
+
+  <section class="section">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="eyebrow">The difference that matters</span>
+        <h2>"Nothing new" and "we couldn't check" are two different things.</h2>
+        <p>Most home-made alerts stay silent in both cases. So the day the login expires or a setting goes missing, you hear nothing, and silence looks like good news. Here, the monitor itself has to report in, so a broken check can't hide.</p>
+      </div>
+      <div class="versus">
+        <div class="vs">
+          <div class="vs-head"><span class="badge" style="background:var(--quiet-soft);color:var(--quiet)">Quiet</span><h3>Checked. Nothing changed.</h3></div>
+          <p>The check ran on time, reached the feed and got a normal answer. There was simply nothing new. No alert, because nothing needs you.</p>
+          <p class="say">Supplier prices · checked 2 min ago · no changes for 2 days</p>
+        </div>
+        <div class="vs broken">
+          <div class="vs-head"><span class="badge" style="background:var(--fail-soft);color:var(--fail)">Check failed</span><h3>We couldn't look.</h3></div>
+          <p>The check didn't run, or couldn't get in. We don't know what happened out there, so we tell you straight away instead of guessing it's fine.</p>
+          <p class="say">Supplier prices · can't check · login settings missing</p>
+        </div>
+      </div>
+      <div class="how">
+        <div><h3>It knows what normal looks like</h3><p>When each job should finish, roughly how big each file is, how often a feed changes. Anything far outside that gets flagged.</p></div>
+        <div><h3>One alert, then one all-clear</h3><p>You hear about a problem once, not every five minutes, and you get a message when it's back to normal so you're not left wondering.</p></div>
+        <div><h3>Built around your setup</h3><p>Folders, shared drives, vendor portals, databases, scheduled scripts. We connect to what you already use.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="eyebrow">Activity</span>
+        <h2>Every alert and every fix, on the record.</h2>
+        <p>Newest first. Entries marked "out of sight" are what happened in the background before any check could see it.</p>
+      </div>
+      <ol class="log" id="log"></ol>
+    </div>
+  </section>
+
+  <section class="cta">
+    <div class="wrap">
+      <div class="cta-card">
+        <div>
+          <h2>Have jobs that run while nobody's watching?</h2>
+          <p>Tell us what runs on a schedule in your business and what it costs you when it quietly stops. We'll work out what to watch and how you'd like to hear about it.</p>
+        </div>
+        <div class="mail">
+          <code id="mail">hello@cluvanetech.com</code>
+          <button type="button" class="btn" id="copy">Copy email</button>
+        </div>
+      </div>
+    </div>
+  </section>
+  <div class="wrap foot">
+    <span>Cluvane Technologies · Harbor &amp; Pine Supply is a made-up business. No real systems are connected.</span>
+    <a href="https://cluvanetech.com">cluvanetech.com</a>
+  </div>
+</main>
+
+<button type="button" class="push" id="push" aria-hidden="true" tabindex="-1">
+  <span class="avatar"><svg width="16" height="16" viewBox="0 0 32 32"><path d="M8 11h10M8 16h16M8 21h8" stroke="#fff" stroke-width="3" stroke-linecap="round"/><circle cx="23" cy="21" r="2.8" fill="#ffd95a"/></svg></span>
+  <span><small>Ops alerts · now</small><b id="push-t"></b><span id="push-b"></span></span>
+</button>
+
+<script>
+(function () {
+  "use strict";
+  var CHECK_MS = 5000, FIX_AFTER_MS = 20000, TICKS = 36;
+  var S = 1000, M = 60 * S, H = 60 * M, D = 24 * H;
+  var T0 = Date.now();
+
+  // ---------- time helpers ----------
+  function recentAt(h, m) { var d = new Date(); d.setHours(h, m, 0, 0); if (d.getTime() > Date.now()) d = new Date(d.getTime() - D); return d.getTime(); }
+  function recentMinute(m) { var d = new Date(); d.setMinutes(m, 0, 0); if (d.getTime() > Date.now()) d = new Date(d.getTime() - H); return d.getTime(); }
+  function clock(t) { return new Date(t).toLocaleTimeString([], { hour: "numeric", minute: "2-digit" }); }
+  function dayName(t) {
+    var d = new Date(t), n = new Date(); var a = new Date(d); a.setHours(0,0,0,0); var b = new Date(n); b.setHours(0,0,0,0);
+    var diff = Math.round((b - a) / D);
+    if (diff === 0) return "Today"; if (diff === 1) return "Yesterday"; if (diff === -1) return "Tomorrow";
+    if (diff > 0 && diff < 7) return d.toLocaleDateString([], { weekday: "long" });
+    if (diff < 0 && diff > -7) return d.toLocaleDateString([], { weekday: "long" });
+    return d.toLocaleDateString([], { month: "short", day: "numeric" });
+  }
+  function when(t) { return dayName(t) + ", " + clock(t); }
+  function ago(t) {
+    var s = Math.max(0, Math.round((Date.now() - t) / 1000));
+    if (s < 3) return "just now"; if (s < 60) return s + "s ago";
+    var m = Math.round(s / 60); if (m < 60) return m + " min ago";
+    var h = Math.round(m / 60); if (h < 24) return h + " hr ago";
+    return Math.round(h / 24) + " days ago";
+  }
+  function inT(t) {
+    var s = Math.round((t - Date.now()) / 1000);
+    if (s <= 0) return "due now";
+    var m = Math.round(s / 60); if (m < 60) return "in " + m + " min";
+    var h = Math.round(m / 60); if (h < 24) return "in " + h + " hr";
+    return "in " + Math.round(h / 24) + " days";
+  }
+  function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); }
+
+  // ---------- icons ----------
+  var ICON = {
+    folder: '<path d="M2 5.5V13h12V6.5H8L6.5 5H2z"/>',
+    feed: '<path d="M3 3a10 10 0 0 1 10 10M3 7a6 6 0 0 1 6 6"/><circle cx="3.5" cy="12.5" r="1.2"/>',
+    backup: '<ellipse cx="8" cy="4" rx="5" ry="2"/><path d="M3 4v8c0 1.1 2.2 2 5 2s5-.9 5-2V4M3 8c0 1.1 2.2 2 5 2s5-.9 5-2"/>',
+    box: '<path d="M2 5 8 2l6 3v6l-6 3-6-3zM2 5l6 3 6-3M8 8v6"/>',
+    inbox: '<path d="M2 9h3.5l1 2h3l1-2H14M2 9l2-6h8l2 6v4H2z"/>',
+    sync: '<path d="M13 6A5 5 0 0 0 4 4.5M3 10a5 5 0 0 0 9 1.5"/><path d="M4 2v2.7h2.7M12 14v-2.7H9.3"/>'
+  };
+  function svg(k) { return '<svg width="17" height="17" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + ICON[k] + '</svg>'; }
+
+  var LABEL = { ok: "Healthy", quiet: "Quiet, still checked", late: "Late", empty: "Empty file", checkfail: "Check failed" };
+
+  // ---------- monitored items (all fictional) ----------
+  var salesLast = recentAt(2, 7), backupLast = recentAt(1, 6), syncLast = recentMinute(15), inboxLast = recentMinute(0) + 4 * S;
+  var vendorLast = recentAt(8, 41) - 3 * D;
+  var monitors = [
+    { id: "sales", name: "Nightly sales export", src: "Till system → shared folder · due by 2:30 AM", icon: "folder",
+      status: "ok", lastGood: salesLast, next: salesLast + D, detail: '<span class="mono">1,312 rows · 214 KB</span>', fresh: 0 },
+    { id: "prices", name: "Supplier price feed", src: "Vendor price list · checked every 15 min", icon: "feed",
+      status: "quiet", lastLabel: "Last change", nextLabel: "Next check", lastGood: T0 - 2 * D - 3 * H, next: T0 + 13 * M, detail: "No price changes for 2 days. The feed answered normally.", fresh: -1 },
+    { id: "backup", name: "Customer database backup", src: "Cloud storage · nightly at 1:00 AM", icon: "backup",
+      status: "ok", lastGood: backupLast, next: recentAt(1, 0) + D, detail: '<span class="mono">2.4 GB · finished in 6 min · verified</span>', fresh: 0 },
+    { id: "vendor", name: "Weekly stock file", src: "Vendor upload folder · Mondays by 9 AM", icon: "box",
+      status: "ok", lastGood: vendorLast, next: vendorLast + 7 * D, detail: '<span class="mono">418 items</span> · arrived 8:41 AM', fresh: -1 },
+    { id: "inbox", name: "Website contact form", src: "Test enquiry sent every hour", icon: "inbox",
+      status: "ok", lastGood: inboxLast, next: recentMinute(0) + H, detail: "Test enquiry reached the inbox in 4 seconds.", fresh: 0 },
+    { id: "invoices", name: "Invoice sync to accounting", src: "Scheduled job · hourly at :15", icon: "sync",
+      status: "ok", lastGood: syncLast, next: syncLast + H, detail: '<span class="mono">37 invoices synced · 0 skipped</span>', fresh: 0 }
+  ];
+  var byId = {}; monitors.forEach(function (m) {
+    byId[m.id] = m; m.lastChecked = T0 - Math.round(Math.random() * 40) * S; m.lastOkCheck = m.lastChecked; m.ticks = [];
+    for (var i = 0; i < TICKS; i++) {
+      var k = (m.fresh === 0 && (i % 9 === 4)) ? "ok" : (m.fresh === 0 ? "ok" : "nochange");
+      if (m.id === "prices") k = "nochange";
+      if (m.id === "vendor") k = (i === 10 || i === 11) ? "warn" : (i === 12 ? "ok" : "nochange");
+      m.ticks.push(k);
+    }
+  });
+
+  // ---------- scenarios ----------
+  var SCEN = {
+    checkfail: {
+      target: "prices", status: "checkfail",
+      hidden: "An overnight update removed the price feed's login settings.",
+      detail: 'Couldn\'t run the check: the feed\'s login settings are missing.<span class="why">This is not the same as "no changes". We can\'t see the prices right now.</span>',
+      alertKind: "alert", alertTitle: "Can't check: Supplier price feed",
+      alertBody: "The check couldn't run because the feed's login settings are missing. We can't tell whether prices changed, so treat today's prices as unknown.",
+      fix: "Login settings put back.",
+      recoverTitle: "Back to normal: Supplier price feed",
+      recoverBody: function (dur) { return "Login works again and the check passed. No price changes were missed. Couldn't check for " + dur + "."; },
+      after: function (m) { m.status = "quiet"; m.detail = "No price changes for 2 days. The feed answered normally."; }
+    },
+    empty: {
+      target: "sales", status: "empty",
+      hidden: "The till system exported a file with no rows in it.",
+      detail: 'Tonight\'s file arrived on time but has <b>0 rows</b>.<span class="why">A normal night has 1,250 to 1,400 rows.</span>',
+      alertKind: "warn", alertTitle: "Empty file: Nightly sales export",
+      alertBody: "The file arrived on time but has 0 rows. A normal night has 1,250 to 1,400. Anything built from it will be wrong until it's sent again.",
+      fix: "Export run again from the till system.",
+      recoverTitle: "Fixed: Nightly sales export",
+      recoverBody: function (dur) { return "A new file arrived with 1,298 rows, in the normal range. Sorted in " + dur + "."; },
+      after: function (m) { m.status = "ok"; m.lastGood = Date.now(); m.detail = '<span class="mono">1,298 rows · 211 KB</span> · sent again'; }
+    },
+    late: {
+      target: "backup", status: "late",
+      hidden: "The backup job stalled waiting on a locked file.",
+      detail: 'Should have finished by 1:30 AM. Still not done.<span class="why">The last good backup is from the night before.</span>',
+      alertKind: "warn", alertTitle: "Late: Customer database backup",
+      alertBody: "It should have finished by 1:30 AM and hasn't. The last good backup is from the night before.",
+      fix: "Locked file released. Backup resumed.",
+      recoverTitle: "Finished: Customer database backup",
+      recoverBody: function (dur) { return "The backup completed and was verified: 2.4 GB. Late, but done. Resolved in " + dur + "."; },
+      after: function (m) { m.status = "ok"; m.lastGood = Date.now(); m.next = recentAt(1, 0) + D; m.detail = '<span class="mono">2.4 GB · finished late · verified</span>'; }
+    }
+  };
+  var run = null; // { key, phase, t: {...}, saved }
+  var nextCheckAt = T0 + CHECK_MS;
+
+  // ---------- events & messages ----------
+  var events = [], msgs = [];
+  function addEvent(kind, title, text, t, sent, isNew) { events.unshift({ kind: kind, title: title, text: text, t: t || Date.now(), sent: sent, isNew: isNew }); }
+  function addMsg(kind, tag, title, body, t, isNew) { msgs.push({ kind: kind, tag: tag, title: title, body: body, t: t || Date.now(), isNew: isNew }); }
+
+  (function seed() {
+    var vLate = recentAt(9, 30) - 3 * D, vOk = recentAt(9, 22) - 3 * D + 0;
+    var vArr = vLate + 11 * M;
+    addEvent("warn", "Late: Weekly stock file", "Not in the vendor folder by 9 AM.", vLate, true);
+    addEvent("recover", "Arrived: Weekly stock file", "Came in 41 min late with 418 items. Looked normal.", vArr, true);
+    addMsg("warn", "Late", "Late: Weekly stock file", "Not in the vendor folder by 9 AM. Usually arrives around 8:40.", vLate);
+    addMsg("recover", "All clear", "Arrived: Weekly stock file", "Came in 41 min late with 418 items. Looks normal.", vArr);
+    var sumY = recentAt(7, 30) - D, sumT = recentAt(7, 30);
+    if (sumT > T0 - 1 * M) sumT = sumY;
+    [sumY, sumT].filter(function (v, i, a) { return a.indexOf(v) === i; }).forEach(function (t) {
+      addEvent("summary", "Morning summary sent", "6 checks running. 5 healthy, 1 quiet.", t, true);
+      addMsg("summary", "Morning summary", "All 6 checks ran overnight", "Sales export, backup and invoice sync all OK. Supplier prices unchanged.", t);
+    });
+    events.sort(function (a, b) { return b.t - a.t; });
+  })();
+
+  // ---------- rendering ----------
+  var $ = function (id) { return document.getElementById(id); };
+
+  function renderCards() {
+    $("cards").innerHTML = monitors.map(function (m) {
+      var failing = m.status === "checkfail";
+      var nextTxt = m.status === "late" ? '<dd class="bad">Overdue<small>was due 1:30 AM</small></dd>' : '<dd>' + clock(m.next) + '<small>' + inT(m.next) + '</small></dd>';
+      var checked = failing
+        ? '<dd class="bad">Failed<small>last worked ' + ago(m.lastOkCheck) + '</small></dd>'
+        : '<dd class="tnum">' + clock(m.lastChecked) + '<small>' + ago(m.lastChecked) + '</small></dd>';
+      var ticks = m.ticks.map(function (k, i) { return '<i class="tk ' + k + (i === m.ticks.length - 1 && m.justTicked ? ' new' : '') + '"></i>'; }).join("");
+      return '<article class="card' + (m.flash ? ' flash' : '') + '" data-status="' + m.status + '" id="m-' + m.id + '">' +
+        '<div class="card-top"><span class="ico">' + svg(m.icon) + '</span><div class="card-title"><h3>' + esc(m.name) + '</h3><p>' + esc(m.src) + '</p></div>' +
+        '<span class="pill">' + LABEL[m.status] + '</span></div>' +
+        '<p class="detail">' + m.detail + '</p>' +
+        '<dl class="facts"><div><dt>' + (m.lastLabel || "Last good run") + '</dt><dd>' + clock(m.lastGood) + '<small>' + dayName(m.lastGood) + '</small></dd></div>' +
+        '<div><dt>' + (m.nextLabel || "Next expected") + '</dt>' + nextTxt + '</div>' +
+        '<div><dt>Last checked</dt>' + checked + '</div></dl>' +
+        '<div class="hb"><div class="hb-label"><span>Recent checks</span><span>now</span></div><div class="ticks" aria-hidden="true">' + ticks + '</div></div>' +
+        '</article>';
+    }).join("");
+    monitors.forEach(function (m) { m.flash = false; m.justTicked = false; });
+  }
+
+  function renderOverall() {
+    var c = { ok: 0, quiet: 0, warn: 0, fail: 0 };
+    monitors.forEach(function (m) {
+      if (m.status === "ok") c.ok++; else if (m.status === "quiet") c.quiet++;
+      else if (m.status === "checkfail") c.fail++; else c.warn++;
+    });
+    var bad = c.warn + c.fail, el = $("overall");
+    el.dataset.level = bad ? "attention" : "ok";
+    if (!bad) {
+      $("overall-title").textContent = "Everything is running.";
+      $("overall-sub").textContent = "Harbor & Pine Supply · all 6 checks reported in " + ago(Math.max.apply(null, monitors.map(function (m) { return m.lastChecked; })));
+    } else {
+      var names = monitors.filter(function (m) { return m.status !== "ok" && m.status !== "quiet"; }).map(function (m) { return m.name.toLowerCase(); });
+      $("overall-title").textContent = bad === 1 ? "1 thing needs attention." : bad + " things need attention.";
+      $("overall-sub").textContent = "The " + names.join(", ") + (c.fail ? " can't be checked right now." : " has a problem. Everything else is fine.");
+    }
+    $("counts").innerHTML =
+      '<span class="count"><i style="background:var(--ok)"></i><b>' + c.ok + '</b> healthy</span>' +
+      '<span class="count"><i style="border:1.5px solid var(--quiet)"></i><b>' + c.quiet + '</b> quiet, still checked</span>' +
+      '<span class="count"><i style="background:var(--warn)"></i><b>' + c.warn + '</b> late or empty</span>' +
+      '<span class="count"><i style="background:var(--fail)"></i><b>' + c.fail + '</b> can\'t check</span>';
+  }
+
+  function renderLog() {
+    var lab = { hidden: "Out of sight", fix: "Fix applied" };
+    $("log").innerHTML = events.slice(0, 14).map(function (e) {
+      var r = '<li' + (e.isNew ? ' class="new"' : '') + '><time>' + (dayName(e.t) === "Today" ? clock(e.t) : dayName(e.t).slice(0, 3) + " " + clock(e.t)) + '</time><span class="k ' + e.kind + '"></span><div><b>' +
+        (lab[e.kind] ? lab[e.kind] + ': ' : '') + esc(e.title) + '</b>' + (e.sent ? '<span class="sent">sent to phone</span>' : '') + '<p>' + esc(e.text) + '</p></div></li>';
+      e.isNew = false; return r;
+    }).join("");
+  }
+
+  function renderMsgs() {
+    var box = $("msgs"), html = "", lastDay = "";
+    msgs.forEach(function (m) {
+      var d = dayName(m.t); if (d !== lastDay) { html += '<span class="day">' + d + '</span>'; lastDay = d; }
+      html += '<div class="msg ' + m.kind + (m.isNew ? ' new' : '') + '"><span class="tag">' + esc(m.tag) + '</span><strong>' + esc(m.title) + '</strong><p>' + esc(m.body) + '</p><time>' + clock(m.t) + '</time></div>';
+      m.isNew = false;
+    });
+    box.innerHTML = html; box.scrollTop = box.scrollHeight;
+  }
+
+  // ---------- notifications ----------
+  var phoneVisible = true, bannerTimer = null, pushTimer = null;
+  if ("IntersectionObserver" in window) {
+    new IntersectionObserver(function (es) { phoneVisible = es[0].intersectionRatio > 0.55; }, { threshold: [0, .55, 1] }).observe($("phone"));
+  }
+  function notify(title, body) {
+    $("banner-t").textContent = title; $("banner-b").textContent = body;
+    var b = $("banner"); b.classList.add("show"); clearTimeout(bannerTimer);
+    bannerTimer = setTimeout(function () { b.classList.remove("show"); }, 4200);
+    if (!phoneVisible) {
+      $("push-t").textContent = title; $("push-b").textContent = body;
+      var p = $("push"); p.classList.add("show"); clearTimeout(pushTimer);
+      pushTimer = setTimeout(function () { p.classList.remove("show"); }, 5200);
+    }
+  }
+  $("push").addEventListener("click", function () { this.classList.remove("show"); $("phone").scrollIntoView({ behavior: "smooth", block: "center" }); });
+
+  // ---------- scenario run ----------
+  function dur(ms) { var s = Math.round(ms / 1000); return s < 60 ? s + " seconds" : Math.round(s / 60) + " min"; }
+  var STEP_NAMES = ["Problem starts, out of sight", "Next check catches it", "Alert sent", "Someone fixes it", "Check confirms the fix", "All-clear sent"];
+
+  function renderRun() {
+    var box = $("run");
+    document.querySelectorAll("#scen button").forEach(function (b) { b.disabled = !!run; });
+    if (!run) { box.hidden = true; return; }
+    box.hidden = false;
+    $("steps").innerHTML = STEP_NAMES.map(function (n, i) {
+      var cls = i < run.step ? "done" : (i === run.step ? "now" : "");
+      return '<li class="' + cls + '"><span class="dot"></span><span>' + n + '</span><time>' + (run.times[i] ? "+" + Math.round((run.times[i] - run.t0) / 1000) + "s" : "") + '</time></li>';
+    }).join("");
+    $("fix-now").hidden = run.step >= 4;
+  }
+
+  function start(key) {
+    if (run) return;
+    var sc = SCEN[key], m = byId[sc.target];
+    run = { key: key, step: 1, t0: Date.now(), times: [Date.now()], saved: null };
+    $("fix-now").textContent = "Fix it now";
+    m.fault = key;
+    addEvent("hidden", m.name, sc.hidden, Date.now(), false, true);
+    renderLog(); renderRun(); updateCountdown();
+    try { document.getElementById("m-" + m.id).scrollIntoView({ behavior: "smooth", block: window.innerWidth < 980 ? "center" : "nearest" }); } catch (e) {}
+  }
+
+  function applyFix() {
+    if (!run || run.step > 3) return;
+    var sc = SCEN[run.key], m = byId[sc.target];
+    if (run.step < 3) return; // must be detected first
+    m.fault = null; m.fixed = true; run.step = 4; run.times[3] = Date.now();
+    addEvent("fix", m.name, sc.fix, Date.now(), false, true);
+    renderLog(); renderRun();
+  }
+  $("fix-now").addEventListener("click", function () {
+    if (!run) return;
+    if (run.step < 3) { run.fixEarly = true; this.textContent = "Fix queued"; return; }
+    applyFix();
+  });
+
+  function checkAll() {
+    var now = Date.now();
+    monitors.forEach(function (m) {
+      m.justTicked = true;
+      if (m.fault && m.status !== SCEN[m.fault].status) {
+        var sc = SCEN[m.fault];
+        m.saved = { status: m.status, detail: m.detail, lastGood: m.lastGood };
+        m.status = sc.status; m.detail = sc.detail; m.flash = true; m.faultAt = now;
+        if (sc.status === "late") m.lastGood = m.lastGood - D;
+        if (sc.status === "empty") { /* file arrived, but it's bad: last good stays at the previous night */ m.lastGood = m.lastGood - D; }
+        addEvent(sc.alertKind, sc.alertTitle, sc.alertBody, now, true, true);
+        addMsg(sc.alertKind, sc.status === "checkfail" ? "Can't check" : (sc.status === "late" ? "Late" : "Problem"), sc.alertTitle, sc.alertBody, now, true);
+        notify(sc.alertTitle, sc.alertBody);
+        run.step = 3; run.times[1] = now; run.times[2] = now + 1;
+        if (run.fixEarly) { setTimeout(applyFix, 1500); }
+        else run.fixAt = now + FIX_AFTER_MS;
+      } else if (m.fixed) {
+        var sc2 = SCEN[run.key];
+        sc2.after(m); m.fixed = false; m.flash = true;
+        addEvent("recover", sc2.recoverTitle, sc2.recoverBody(dur(now - m.faultAt)), now, true, true);
+        addMsg("recover", "All clear", sc2.recoverTitle, sc2.recoverBody(dur(now - m.faultAt)), now, true);
+        notify(sc2.recoverTitle, sc2.recoverBody(dur(now - m.faultAt)));
+        run.times[4] = now; run.times[5] = now + 1; run.step = 6;
+        var done = run; setTimeout(function () { if (run === done) { run = null; renderRun(); } }, 6000);
+      }
+      // record this check
+      var k;
+      if (m.status === "checkfail") k = "fail";
+      else {
+        m.lastChecked = now; m.lastOkCheck = now;
+        if (m.status === "late" || m.status === "empty") k = "warn";
+        else if (m.flash && m.status === "ok") k = "ok";
+        else k = (m.fresh === 0 && Math.random() < 0.12) ? "ok" : "nochange";
+      }
+      m.ticks.push(k); if (m.ticks.length > TICKS) m.ticks.shift();
+    });
+    renderCards(); renderOverall(); renderMsgs(); renderLog(); renderRun();
+  }
+
+  function updateCountdown() {
+    var s = Math.max(0, Math.ceil((nextCheckAt - Date.now()) / 1000));
+    $("next-check").textContent = s === 0 ? "Checking now…" : "Next check in " + s + "s";
+  }
+
+  // healthy monitors with steady data should mostly show "new data" ticks; quiet ones show hollow
+  monitors.forEach(function (m) { if (m.fresh === 0) m.ticks = m.ticks.map(function (_, i) { return i % 7 === 3 ? "ok" : "nochange"; }); });
+
+  document.querySelectorAll("#scen button").forEach(function (b) { b.addEventListener("click", function () { start(b.dataset.scenario); }); });
+  $("copy").addEventListener("click", function () {
+    var btn = this, txt = $("mail").textContent;
+    function sel() { var r = document.createRange(); r.selectNodeContents($("mail")); var s = getSelection(); s.removeAllRanges(); s.addRange(r); btn.textContent = "Selected"; }
+    try { navigator.clipboard.writeText(txt).then(function () { btn.textContent = "Copied"; }, sel); } catch (e) { sel(); }
+    setTimeout(function () { btn.textContent = "Copy email"; }, 2200);
+  });
+
+  // ---------- loop ----------
+  setInterval(function () {
+    var now = Date.now();
+    if (now >= nextCheckAt) { nextCheckAt = now + CHECK_MS; checkAll(); }
+    if (run && run.step === 3 && run.fixAt && now >= run.fixAt) { run.fixAt = null; applyFix(); }
+    updateCountdown();
+    $("clock").textContent = new Date().toLocaleTimeString([], { hour: "numeric", minute: "2-digit" }).replace(/\s?[AP]M$/i, "");
+  }, 250);
+  setInterval(function () { renderCards(); renderOverall(); }, 15000);
+
+  renderCards(); renderOverall(); renderMsgs(); renderLog(); renderRun(); updateCountdown();
+  $("clock").textContent = new Date().toLocaleTimeString([], { hour: "numeric", minute: "2-digit" }).replace(/\s?[AP]M$/i, "");
+})();
+</script>
+
+</body>
+</html>
