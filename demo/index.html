@@ -372,7 +372,7 @@ body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-a
       <svg width="26" height="26" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="8" fill="#0f6b55"/><path d="M8 11h10M8 16h16M8 21h8" stroke="#fff" stroke-width="2.6" stroke-linecap="round"/><circle cx="23" cy="21" r="2.8" fill="#ffd95a"/></svg>
       Cluvane <span>Technologies</span>
     </a>
-    <span class="demo-tag"><i></i>Demo · made-up data</span>
+    <span class="demo-tag"><i></i>Demo · Made-Up Data</span>
   </div>
 </header>
 
@@ -380,7 +380,7 @@ body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-a
   <section class="hero">
     <div class="wrap hero-grid">
       <div class="hero-copy">
-        <span class="eyebrow">Monitoring demo</span>
+        <span class="eyebrow">Monitoring Demo</span>
         <h1>Is it <span class="hl">still working?</span></h1>
         <p class="hero-sub">Your exports, feeds and backups run while nobody's looking. This monitor checks each one on schedule, tells you when something is late, empty or broken, and tells you again when it's fixed. It never mistakes a quiet day for a working check.</p>
       </div>
@@ -402,10 +402,10 @@ body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-a
       <div class="board-head">
         <h2 id="board-h">What we're watching</h2>
         <div class="legend" aria-label="Check history key">
-          <span><i class="tk ok"></i>New data</span>
-          <span><i class="tk nochange"></i>Checked, nothing new</span>
-          <span><i class="tk warn"></i>Problem found</span>
-          <span><i class="tk fail"></i>Check couldn't run</span>
+          <span><i class="tk ok"></i>New Data</span>
+          <span><i class="tk nochange"></i>Checked, Nothing New</span>
+          <span><i class="tk warn"></i>Problem Found</span>
+          <span><i class="tk fail"></i>Check Couldn't Run</span>
         </div>
       </div>
       <div class="cards" id="cards"></div>
@@ -418,17 +418,17 @@ body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-a
         <div class="scen" id="scen">
           <button type="button" id="sc-checkfail" data-scenario="checkfail">
             <span class="sw" style="background:var(--fail-soft);color:var(--fail)"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M2 8h3l1.5-3 3 6L11 8h3"/><path d="M3 13 13 3"/></svg></span>
-            <b>Break the check</b>
+            <b>Break the Check</b>
             <small>The price feed loses its login after an update</small>
           </button>
           <button type="button" id="sc-empty" data-scenario="empty">
             <span class="sw" style="background:var(--warn-soft);color:var(--warn)"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M4 1.5h5L12.5 5v9.5h-8.5z"/><path d="M9 1.5V5h3.5"/></svg></span>
-            <b>Send an empty file</b>
+            <b>Send an Empty File</b>
             <small>The sales export arrives with 0 rows</small>
           </button>
           <button type="button" id="sc-late" data-scenario="late">
             <span class="sw" style="background:var(--warn-soft);color:var(--warn)"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="8" cy="8" r="6.2"/><path d="M8 4.5V8l2.5 1.5"/></svg></span>
-            <b>Make the backup late</b>
+            <b>Make the Backup Late</b>
             <small>Last night's backup doesn't finish on time</small>
           </button>
         </div>
@@ -436,7 +436,7 @@ body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-a
           <ol class="steps" id="steps"></ol>
           <div class="run-foot">
             <span id="next-check" class="tnum">Next check in 5s</span>
-            <button type="button" class="btn" id="fix-now">Fix it now</button>
+            <button type="button" class="btn" id="fix-now">Fix It Now</button>
           </div>
         </div>
         <p class="sim-note">In this demo everything is checked every 5 seconds. For a real business, each check runs on the schedule that job needs.</p>
@@ -448,12 +448,12 @@ body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-a
             <div class="notch"></div>
             <div class="banner" id="banner" aria-hidden="true">
               <span class="avatar"><svg width="14" height="14" viewBox="0 0 32 32"><path d="M8 11h10M8 16h16M8 21h8" stroke="#fff" stroke-width="3.4" stroke-linecap="round"/></svg></span>
-              <div><small>Ops alerts · now</small><b id="banner-t"></b><span id="banner-b"></span></div>
+              <div><small>Ops Alerts · Now</small><b id="banner-t"></b><span id="banner-b"></span></div>
             </div>
             <div class="sbar"><span id="clock" class="tnum">9:41</span><span class="bars"><i style="height:4px"></i><i style="height:6px"></i><i style="height:8px"></i><i style="height:10px"></i></span></div>
             <div class="chat-head">
               <span class="avatar"><svg width="16" height="16" viewBox="0 0 32 32"><path d="M8 11h10M8 16h16M8 21h8" stroke="#fff" stroke-width="3" stroke-linecap="round"/><circle cx="23" cy="21" r="2.8" fill="#ffd95a"/></svg></span>
-              <div><b>Ops alerts</b><small>Harbor &amp; Pine · also sent by email</small></div>
+              <div><b>Ops Alerts</b><small>Harbor &amp; Pine · Also sent by email</small></div>
             </div>
             <div class="msgs" id="msgs" aria-live="polite"></div>
           </div>
@@ -466,7 +466,7 @@ body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-a
   <section class="section">
     <div class="wrap">
       <div class="section-head">
-        <span class="eyebrow">The difference that matters</span>
+        <span class="eyebrow">The Difference That Matters</span>
         <h2>"Nothing new" and "we couldn't check" are two different things.</h2>
         <p>Most home-made alerts stay silent in both cases. So the day the login expires or a setting goes missing, you hear nothing, and silence looks like good news. Here, the monitor itself has to report in, so a broken check can't hide.</p>
       </div>
@@ -474,12 +474,12 @@ body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-a
         <div class="vs">
           <div class="vs-head"><span class="badge" style="background:var(--quiet-soft);color:var(--quiet)">Quiet</span><h3>Checked. Nothing changed.</h3></div>
           <p>The check ran on time, reached the feed and got a normal answer. There was simply nothing new. No alert, because nothing needs you.</p>
-          <p class="say">Supplier prices · checked 2 min ago · no changes for 2 days</p>
+          <p class="say">Supplier prices · Checked 2 min ago · No changes for 2 days</p>
         </div>
         <div class="vs broken">
-          <div class="vs-head"><span class="badge" style="background:var(--fail-soft);color:var(--fail)">Check failed</span><h3>We couldn't look.</h3></div>
+          <div class="vs-head"><span class="badge" style="background:var(--fail-soft);color:var(--fail)">Check Failed</span><h3>We couldn't look.</h3></div>
           <p>The check didn't run, or couldn't get in. We don't know what happened out there, so we tell you straight away instead of guessing it's fine.</p>
-          <p class="say">Supplier prices · can't check · login settings missing</p>
+          <p class="say">Supplier prices · Can't check · Login settings missing</p>
         </div>
       </div>
       <div class="how">
@@ -495,7 +495,7 @@ body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-a
       <div class="section-head">
         <span class="eyebrow">Activity</span>
         <h2>Every alert and every fix, on the record.</h2>
-        <p>Newest first. Entries marked "out of sight" are what happened in the background before any check could see it.</p>
+        <p>Newest first. Entries marked "Out of Sight" are what happened in the background before any check could see it.</p>
       </div>
       <ol class="log" id="log"></ol>
     </div>
@@ -510,7 +510,7 @@ body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-a
         </div>
         <div class="mail">
           <code id="mail">hello@cluvanetech.com</code>
-          <button type="button" class="btn" id="copy">Copy email</button>
+          <button type="button" class="btn" id="copy">Copy Email</button>
         </div>
       </div>
     </div>
@@ -523,7 +523,7 @@ body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-a
 
 <button type="button" class="push" id="push" aria-hidden="true" tabindex="-1">
   <span class="avatar"><svg width="16" height="16" viewBox="0 0 32 32"><path d="M8 11h10M8 16h16M8 21h8" stroke="#fff" stroke-width="3" stroke-linecap="round"/><circle cx="23" cy="21" r="2.8" fill="#ffd95a"/></svg></span>
-  <span><small>Ops alerts · now</small><b id="push-t"></b><span id="push-b"></span></span>
+  <span><small>Ops Alerts · Now</small><b id="push-t"></b><span id="push-b"></span></span>
 </button>
 
 <script>
@@ -573,23 +573,23 @@ body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-a
   };
   function svg(k) { return '<svg width="17" height="17" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + ICON[k] + '</svg>'; }
 
-  var LABEL = { ok: "Healthy", quiet: "Quiet, still checked", late: "Late", empty: "Empty file", checkfail: "Check failed" };
+  var LABEL = { ok: "Healthy", quiet: "Quiet, Still Checked", late: "Late", empty: "Empty File", checkfail: "Check Failed" };
 
   // ---------- monitored items (all fictional) ----------
   var salesLast = recentAt(2, 7), backupLast = recentAt(1, 6), syncLast = recentMinute(15), inboxLast = recentMinute(0) + 4 * S;
   var vendorLast = recentAt(8, 41) - 3 * D;
   var monitors = [
-    { id: "sales", name: "Nightly sales export", src: "Till system → shared folder · due by 2:30 AM", icon: "folder",
+    { id: "sales", name: "Nightly sales export", src: "Till system → shared folder · Due by 2:30 AM", icon: "folder",
       status: "ok", lastGood: salesLast, next: salesLast + D, detail: '<span class="mono">1,312 rows · 214 KB</span>', fresh: 0 },
-    { id: "prices", name: "Supplier price feed", src: "Vendor price list · checked every 15 min", icon: "feed",
-      status: "quiet", lastLabel: "Last change", nextLabel: "Next check", lastGood: T0 - 2 * D - 3 * H, next: T0 + 13 * M, detail: "No price changes for 2 days. The feed answered normally.", fresh: -1 },
-    { id: "backup", name: "Customer database backup", src: "Cloud storage · nightly at 1:00 AM", icon: "backup",
-      status: "ok", lastGood: backupLast, next: recentAt(1, 0) + D, detail: '<span class="mono">2.4 GB · finished in 6 min · verified</span>', fresh: 0 },
+    { id: "prices", name: "Supplier price feed", src: "Vendor price list · Checked every 15 min", icon: "feed",
+      status: "quiet", lastLabel: "Last Change", nextLabel: "Next Check", lastGood: T0 - 2 * D - 3 * H, next: T0 + 13 * M, detail: "No price changes for 2 days. The feed answered normally.", fresh: -1 },
+    { id: "backup", name: "Customer database backup", src: "Cloud storage · Nightly at 1:00 AM", icon: "backup",
+      status: "ok", lastGood: backupLast, next: recentAt(1, 0) + D, detail: '<span class="mono">2.4 GB · Finished in 6 min · Verified</span>', fresh: 0 },
     { id: "vendor", name: "Weekly stock file", src: "Vendor upload folder · Mondays by 9 AM", icon: "box",
-      status: "ok", lastGood: vendorLast, next: vendorLast + 7 * D, detail: '<span class="mono">418 items</span> · arrived 8:41 AM', fresh: -1 },
+      status: "ok", lastGood: vendorLast, next: vendorLast + 7 * D, detail: '<span class="mono">418 items</span> · Arrived 8:41 AM', fresh: -1 },
     { id: "inbox", name: "Website contact form", src: "Test enquiry sent every hour", icon: "inbox",
       status: "ok", lastGood: inboxLast, next: recentMinute(0) + H, detail: "Test enquiry reached the inbox in 4 seconds.", fresh: 0 },
-    { id: "invoices", name: "Invoice sync to accounting", src: "Scheduled job · hourly at :15", icon: "sync",
+    { id: "invoices", name: "Invoice sync to accounting", src: "Scheduled job · Hourly at :15", icon: "sync",
       status: "ok", lastGood: syncLast, next: syncLast + H, detail: '<span class="mono">37 invoices synced · 0 skipped</span>', fresh: 0 }
   ];
   var byId = {}; monitors.forEach(function (m) {
@@ -624,7 +624,7 @@ body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-a
       fix: "Export run again from the till system.",
       recoverTitle: "Fixed: Nightly sales export",
       recoverBody: function (dur) { return "A new file arrived with 1,298 rows, in the normal range. Sorted in " + dur + "."; },
-      after: function (m) { m.status = "ok"; m.lastGood = Date.now(); m.detail = '<span class="mono">1,298 rows · 211 KB</span> · sent again'; }
+      after: function (m) { m.status = "ok"; m.lastGood = Date.now(); m.detail = '<span class="mono">1,298 rows · 211 KB</span> · Sent again'; }
     },
     late: {
       target: "backup", status: "late",
@@ -635,7 +635,7 @@ body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-a
       fix: "Locked file released. Backup resumed.",
       recoverTitle: "Finished: Customer database backup",
       recoverBody: function (dur) { return "The backup completed and was verified: 2.4 GB. Late, but done. Resolved in " + dur + "."; },
-      after: function (m) { m.status = "ok"; m.lastGood = Date.now(); m.next = recentAt(1, 0) + D; m.detail = '<span class="mono">2.4 GB · finished late · verified</span>'; }
+      after: function (m) { m.status = "ok"; m.lastGood = Date.now(); m.next = recentAt(1, 0) + D; m.detail = '<span class="mono">2.4 GB · Finished late · Verified</span>'; }
     }
   };
   var run = null; // { key, phase, t: {...}, saved }
@@ -652,12 +652,12 @@ body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-a
     addEvent("warn", "Late: Weekly stock file", "Not in the vendor folder by 9 AM.", vLate, true);
     addEvent("recover", "Arrived: Weekly stock file", "Came in 41 min late with 418 items. Looked normal.", vArr, true);
     addMsg("warn", "Late", "Late: Weekly stock file", "Not in the vendor folder by 9 AM. Usually arrives around 8:40.", vLate);
-    addMsg("recover", "All clear", "Arrived: Weekly stock file", "Came in 41 min late with 418 items. Looks normal.", vArr);
+    addMsg("recover", "All Clear", "Arrived: Weekly stock file", "Came in 41 min late with 418 items. Looks normal.", vArr);
     var sumY = recentAt(7, 30) - D, sumT = recentAt(7, 30);
     if (sumT > T0 - 1 * M) sumT = sumY;
     [sumY, sumT].filter(function (v, i, a) { return a.indexOf(v) === i; }).forEach(function (t) {
       addEvent("summary", "Morning summary sent", "6 checks running. 5 healthy, 1 quiet.", t, true);
-      addMsg("summary", "Morning summary", "All 6 checks ran overnight", "Sales export, backup and invoice sync all OK. Supplier prices unchanged.", t);
+      addMsg("summary", "Morning Summary", "All 6 checks ran overnight", "Sales export, backup and invoice sync all OK. Supplier prices unchanged.", t);
     });
     events.sort(function (a, b) { return b.t - a.t; });
   })();
@@ -677,8 +677,8 @@ body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-a
         '<div class="card-top"><span class="ico">' + svg(m.icon) + '</span><div class="card-title"><h3>' + esc(m.name) + '</h3><p>' + esc(m.src) + '</p></div>' +
         '<span class="pill">' + LABEL[m.status] + '</span></div>' +
         '<p class="detail">' + m.detail + '</p>' +
-        '<dl class="facts"><div><dt>' + (m.lastLabel || "Last good run") + '</dt><dd>' + clock(m.lastGood) + '<small>' + dayName(m.lastGood) + '</small></dd></div>' +
-        '<div><dt>' + (m.nextLabel || "Next expected") + '</dt>' + nextTxt + '</div>' +
+        '<dl class="facts"><div><dt>' + (m.lastLabel || "Last Good Run") + '</dt><dd>' + clock(m.lastGood) + '<small>' + dayName(m.lastGood) + '</small></dd></div>' +
+        '<div><dt>' + (m.nextLabel || "Next Expected") + '</dt>' + nextTxt + '</div>' +
         '<div><dt>Last checked</dt>' + checked + '</div></dl>' +
         '<div class="hb"><div class="hb-label"><span>Recent checks</span><span>now</span></div><div class="ticks" aria-hidden="true">' + ticks + '</div></div>' +
         '</article>';
@@ -696,7 +696,7 @@ body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-a
     el.dataset.level = bad ? "attention" : "ok";
     if (!bad) {
       $("overall-title").textContent = "Everything is running.";
-      $("overall-sub").textContent = "Harbor & Pine Supply · all 6 checks reported in " + ago(Math.max.apply(null, monitors.map(function (m) { return m.lastChecked; })));
+      $("overall-sub").textContent = "Harbor & Pine Supply · All 6 checks reported in " + ago(Math.max.apply(null, monitors.map(function (m) { return m.lastChecked; })));
     } else {
       var names = monitors.filter(function (m) { return m.status !== "ok" && m.status !== "quiet"; }).map(function (m) { return m.name.toLowerCase(); });
       $("overall-title").textContent = bad === 1 ? "1 thing needs attention." : bad + " things need attention.";
@@ -710,7 +710,7 @@ body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-a
   }
 
   function renderLog() {
-    var lab = { hidden: "Out of sight", fix: "Fix applied" };
+    var lab = { hidden: "Out of Sight", fix: "Fix Applied" };
     $("log").innerHTML = events.slice(0, 14).map(function (e) {
       var r = '<li' + (e.isNew ? ' class="new"' : '') + '><time>' + (dayName(e.t) === "Today" ? clock(e.t) : dayName(e.t).slice(0, 3) + " " + clock(e.t)) + '</time><span class="k ' + e.kind + '"></span><div><b>' +
         (lab[e.kind] ? lab[e.kind] + ': ' : '') + esc(e.title) + '</b>' + (e.sent ? '<span class="sent">sent to phone</span>' : '') + '<p>' + esc(e.text) + '</p></div></li>';
@@ -765,7 +765,7 @@ body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-a
     if (run) return;
     var sc = SCEN[key], m = byId[sc.target];
     run = { key: key, step: 1, t0: Date.now(), times: [Date.now()], saved: null };
-    $("fix-now").textContent = "Fix it now";
+    $("fix-now").textContent = "Fix It Now";
     m.fault = key;
     addEvent("hidden", m.name, sc.hidden, Date.now(), false, true);
     renderLog(); renderRun(); updateCountdown();
@@ -782,7 +782,7 @@ body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-a
   }
   $("fix-now").addEventListener("click", function () {
     if (!run) return;
-    if (run.step < 3) { run.fixEarly = true; this.textContent = "Fix queued"; return; }
+    if (run.step < 3) { run.fixEarly = true; this.textContent = "Fix Queued"; return; }
     applyFix();
   });
 
@@ -797,7 +797,7 @@ body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-a
         if (sc.status === "late") m.lastGood = m.lastGood - D;
         if (sc.status === "empty") { /* file arrived, but it's bad: last good stays at the previous night */ m.lastGood = m.lastGood - D; }
         addEvent(sc.alertKind, sc.alertTitle, sc.alertBody, now, true, true);
-        addMsg(sc.alertKind, sc.status === "checkfail" ? "Can't check" : (sc.status === "late" ? "Late" : "Problem"), sc.alertTitle, sc.alertBody, now, true);
+        addMsg(sc.alertKind, sc.status === "checkfail" ? "Can't Check" : (sc.status === "late" ? "Late" : "Problem"), sc.alertTitle, sc.alertBody, now, true);
         notify(sc.alertTitle, sc.alertBody);
         run.step = 3; run.times[1] = now; run.times[2] = now + 1;
         if (run.fixEarly) { setTimeout(applyFix, 1500); }
@@ -806,7 +806,7 @@ body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-a
         var sc2 = SCEN[run.key];
         sc2.after(m); m.fixed = false; m.flash = true;
         addEvent("recover", sc2.recoverTitle, sc2.recoverBody(dur(now - m.faultAt)), now, true, true);
-        addMsg("recover", "All clear", sc2.recoverTitle, sc2.recoverBody(dur(now - m.faultAt)), now, true);
+        addMsg("recover", "All Clear", sc2.recoverTitle, sc2.recoverBody(dur(now - m.faultAt)), now, true);
         notify(sc2.recoverTitle, sc2.recoverBody(dur(now - m.faultAt)));
         run.times[4] = now; run.times[5] = now + 1; run.step = 6;
         var done = run; setTimeout(function () { if (run === done) { run = null; renderRun(); } }, 6000);
@@ -838,7 +838,7 @@ body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-a
     var btn = this, txt = $("mail").textContent;
     function sel() { var r = document.createRange(); r.selectNodeContents($("mail")); var s = getSelection(); s.removeAllRanges(); s.addRange(r); btn.textContent = "Selected"; }
     try { navigator.clipboard.writeText(txt).then(function () { btn.textContent = "Copied"; }, sel); } catch (e) { sel(); }
-    setTimeout(function () { btn.textContent = "Copy email"; }, 2200);
+    setTimeout(function () { btn.textContent = "Copy Email"; }, 2200);
   });
 
   // ---------- loop ----------
