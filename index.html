@@ -4,17 +4,17 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Cluvane Technologies</title>
-<meta name="description" content="Cluvane Technologies builds custom software and data solutions for small businesses: small apps and internal tools, data cleanup and reconciliation, integrations and automation, and monitoring and alerts.">
+<meta name="description" content="Cluvane Technologies builds custom software, automations and data tools for businesses of every kind. Tell us what's slowing you down, and we'll work out the right fix together.">
 <meta property="og:title" content="Cluvane Technologies">
-<meta property="og:description" content="Practical software for the work your off-the-shelf tools don't cover.">
+<meta property="og:description" content="Technology that fits the way your business works.">
 <meta name="color-scheme" content="light">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230f6b55'/%3E%3Cpath d='M8 11h10M8 16h16M8 21h8' stroke='white' stroke-width='2.6' stroke-linecap='round'/%3E%3Ccircle cx='23' cy='21' r='2.8' fill='%23ffd95a'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500..800&family=Geist:wght@400..600&family=Geist+Mono:wght@400;500&display=swap">
 <style>
-/* Layout: studio site. Glass nav, gradient-and-grain hero with a layered product mockup, bento services grid,
-   two alternating worked examples, a three-step process, about, and a dark contact card.
+/* Layout: broad studio site. Glass nav, gradient-and-grain hero with a layered app mockup, "sound familiar?" problem cards,
+   a capability marquee, a four-step process, about, and a dark contact card.
    Single light look by choice: every color is set explicitly so it reads the same in any OS theme. */
 :root {
   color-scheme: light;
@@ -226,113 +226,51 @@ body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-a
 .sec-head h2 { font-size: clamp(2rem, 4vw, 3rem); line-height: 1.06; font-weight: 700; }
 .sec-head p { color: var(--muted); font-size: 1.12rem; max-width: 38rem; }
 
-/* bento services */
-.bento { display: grid; gap: 1rem; grid-template-columns: 1fr; }
-@media (min-width: 760px) { .bento { grid-template-columns: repeat(2, 1fr); } }
-@media (min-width: 1040px) { .bento { grid-template-columns: repeat(6, 1fr); } .b-apps { grid-column: span 4; } .b-data { grid-column: span 2; } .b-int { grid-column: span 3; } .b-mon { grid-column: span 3; } }
-@media (min-width: 760px) and (max-width: 1039px) { .b-apps { grid-column: span 2; } }
-.card {
-  position: relative; background: var(--surface); border: 1px solid var(--line); border-radius: var(--r-lg);
-  padding: 1.6rem; display: grid; gap: 1.25rem; align-content: start; overflow: hidden; min-width: 0;
+
+/* problems grid */
+.problems { display: grid; gap: 1rem; grid-template-columns: 1fr; }
+@media (min-width: 700px) { .problems { grid-template-columns: repeat(2, 1fr); } }
+@media (min-width: 1040px) { .problems { grid-template-columns: repeat(3, 1fr); } }
+.prob {
+  background: var(--surface); border: 1px solid var(--line); border-radius: var(--r-lg);
+  padding: 1.6rem; display: grid; gap: .7rem; align-content: start; min-width: 0;
   transition: transform .25s ease, box-shadow .25s ease, border-color .25s ease;
 }
-.card:hover { transform: translateY(-3px); box-shadow: var(--shadow-lg); border-color: var(--line-2); }
-.card-top { display: grid; gap: .55rem; }
-.card-ic { width: 2.6rem; height: 2.6rem; border-radius: 12px; display: grid; place-items: center; background: var(--accent-soft); color: var(--accent); }
-.card h3 { font-size: 1.4rem; font-weight: 700; line-height: 1.15; }
-.card p { color: var(--muted); font-size: 1rem; }
-.svc-tag { justify-self: start; font-family: var(--f-mono); font-size: .74rem; letter-spacing: .1em; text-transform: uppercase; color: var(--accent); background: var(--accent-soft); border-radius: 999px; padding: .2rem .7rem; font-weight: 500; }
-.doc { display: grid; gap: .5rem; font-size: .8rem; }
-.doc-in { display: flex; align-items: center; gap: .55rem; border: 1px dashed var(--line-2); border-radius: 10px; padding: .5rem .7rem; color: var(--ink-2); }
-.doc-ic { font-family: var(--f-mono); font-size: .62rem; font-weight: 500; background: var(--miss-soft); color: var(--miss); border-radius: 4px; padding: .1rem .35rem; }
-.doc-out { border: 1px solid var(--line); border-radius: 10px; overflow: hidden; }
-.doc-out div { display: flex; justify-content: space-between; gap: .5rem; padding: .4rem .7rem; border-bottom: 1px solid var(--line); }
-.doc-out div:last-child { border-bottom: 0; }
-.doc-out span { color: var(--muted); font-family: var(--f-mono); font-size: .7rem; text-transform: uppercase; letter-spacing: .06em; }
-.doc-out b { font-weight: 600; font-variant-numeric: tabular-nums; }
-.checklist { display: grid; gap: .45rem; font-size: .82rem; }
-.ck { display: flex; align-items: center; gap: .6rem; border: 1px solid var(--line); border-radius: 10px; padding: .5rem .7rem; color: var(--ink-2); }
-.ck i { width: 1.1rem; height: 1.1rem; border-radius: 5px; border: 1.5px solid var(--line-2); display: grid; place-items: center; font-style: normal; font-size: .7rem; flex: none; }
-.ck.done i { background: var(--accent); border-color: var(--accent); color: #fff; }
-.ck.done { color: var(--muted); }
-.card .list { display: flex; flex-wrap: wrap; gap: .4rem; padding: 0; margin: 0; list-style: none; }
-.card .list li { font-size: .82rem; border: 1px solid var(--line); border-radius: 999px; padding: .2rem .65rem; color: var(--ink-2); background: #fafcfb; }
-.b-apps { background: linear-gradient(135deg, #ffffff 40%, #ecf7f2 100%); }
-.apps-inner { display: grid; gap: 1.5rem; align-items: center; }
-@media (min-width: 760px) { .apps-inner { grid-template-columns: 1fr 1fr; } }
+.prob:hover { transform: translateY(-3px); box-shadow: var(--shadow-lg); border-color: var(--line-2); }
+.prob-ic { width: 2.6rem; height: 2.6rem; border-radius: 12px; display: grid; place-items: center; background: var(--accent-soft); color: var(--accent); margin-bottom: .3rem; }
+.prob h3 { font-size: 1.3rem; font-weight: 700; line-height: 1.2; }
+.prob p { color: var(--muted); font-size: 1rem; }
+.prob.wild { background: var(--ink); border-color: var(--ink); }
+.prob.wild h3 { color: #fff; }
+.prob.wild p { color: var(--night-muted); }
+.prob.wild .prob-ic { background: rgba(255,255,255,.1); color: var(--mint); }
+.prob.wild a { color: var(--mint); font-weight: 600; text-decoration: none; }
+.prob.wild a:hover { text-decoration: underline; }
+.after-note { margin-top: 2rem; font-size: 1.1rem; color: var(--ink-2); max-width: 44rem; }
+.after-note strong { font-weight: 600; }
 
-.mini-form { background: var(--surface); border: 1px solid var(--line); border-radius: var(--r-md); padding: 1rem; display: grid; gap: .65rem; box-shadow: var(--shadow-sm); font-size: .8rem; min-width: 0; }
-.mini-form .mf-h { display: flex; justify-content: space-between; align-items: center; gap: .5rem; font-weight: 600; font-size: .88rem; }
-.field { display: grid; gap: .2rem; }
-.field label { font-size: .68rem; color: var(--muted); text-transform: uppercase; letter-spacing: .06em; font-family: var(--f-mono); }
-.field div { border: 1px solid var(--line-2); border-radius: 7px; padding: .4rem .55rem; color: var(--ink-2); background: #fcfdfc; }
-.field-row { display: grid; grid-template-columns: 1fr 1fr; gap: .5rem; }
-.mf-btn { justify-self: end; background: var(--accent); color: #fff; border-radius: 7px; padding: .4rem .8rem; font-weight: 600; font-size: .78rem; }
-
-.merge { border: 1px solid var(--line); border-radius: var(--r-md); overflow: hidden; font-size: .8rem; }
-.merge .m { display: flex; justify-content: space-between; gap: .5rem; padding: .5rem .7rem; border-bottom: 1px solid var(--line); }
-.merge .m:last-child { border-bottom: 0; background: var(--ok-soft); color: var(--ok); font-weight: 600; }
-.merge .m s { color: var(--muted); }
-.merge .src { font-family: var(--f-mono); font-size: .7rem; color: var(--muted); white-space: nowrap; }
-
-.flow { display: flex; align-items: center; gap: .4rem; flex-wrap: wrap; }
-.node { border: 1px solid var(--line-2); background: #fafcfb; border-radius: 10px; padding: .45rem .7rem; font-size: .8rem; font-weight: 500; display: inline-flex; align-items: center; gap: .4rem; }
-.node i { width: .5rem; height: .5rem; border-radius: 2px; display: block; }
-.arrow { color: var(--muted); font-family: var(--f-mono); font-size: .8rem; display: inline-flex; align-items: center; gap: .25rem; }
-.arrow span { font-size: .68rem; background: var(--accent-soft); color: var(--accent); border-radius: 999px; padding: .05rem .45rem; }
-
-.alerts { display: grid; gap: .5rem; }
-.alert { display: flex; align-items: center; gap: .65rem; border: 1px solid var(--line); border-radius: 10px; padding: .55rem .7rem; font-size: .82rem; min-width: 0; }
-.alert .at { font-weight: 500; flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-.alert time { font-family: var(--f-mono); font-size: .7rem; color: var(--muted); white-space: nowrap; }
-
-/* ---------- examples ---------- */
-.examples { background: var(--surface); border-block: 1px solid var(--line); }
-.ex { display: grid; gap: 3rem; align-items: center; }
-.ex + .ex { margin-top: 6rem; }
-@media (min-width: 1040px) { .ex { grid-template-columns: 1fr 1.15fr; gap: 4.5rem; } .ex.flip .ex-copy { order: 2; } }
-.ex-copy { display: grid; gap: 1.25rem; min-width: 0; }
-.ex-copy h3 { font-size: clamp(1.7rem, 3vw, 2.3rem); line-height: 1.1; font-weight: 700; }
-.ex-copy > p { color: var(--muted); font-size: 1.08rem; }
-.ex-copy strong { color: var(--ink); font-weight: 600; }
-.ex-label { display: inline-flex; justify-self: start; align-items: center; gap: .45rem; font-family: var(--f-mono); font-size: .75rem; text-transform: uppercase; letter-spacing: .08em; color: var(--accent); background: var(--accent-soft); border-radius: 999px; padding: .25rem .7rem; }
-.ex-steps { list-style: none; margin: .5rem 0 0; padding: 0; display: grid; gap: .9rem; }
-.ex-steps li { display: grid; grid-template-columns: 1.9rem 1fr; gap: .8rem; align-items: start; }
-.ex-steps li b { width: 1.9rem; height: 1.9rem; border-radius: 50%; display: grid; place-items: center; font-family: var(--f-display); font-size: .9rem; background: var(--ink); color: #fff; }
-.ex-steps h4 { font-size: 1.02rem; font-weight: 650; letter-spacing: -0.01em; }
-.ex-steps p { color: var(--muted); font-size: .95rem; }
-
-.panel { background: var(--surface); border: 1px solid var(--line); border-radius: var(--r-lg); box-shadow: var(--shadow-lg); overflow: hidden; min-width: 0; margin: 0; }
-.panel-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 1rem; flex-wrap: wrap; padding: 1.1rem 1.25rem; border-bottom: 1px solid var(--line); }
-.panel-head h4 { font-size: 1.05rem; font-weight: 700; letter-spacing: -0.015em; }
-.files { font-family: var(--f-mono); font-size: .74rem; color: var(--muted); margin-top: .2rem; }
-.tally { display: flex; flex-wrap: wrap; gap: .45rem; padding: .85rem 1.25rem; border-bottom: 1px solid var(--line); background: #fafcfb; }
-.table-scroll { overflow-x: auto; }
-table { width: 100%; border-collapse: collapse; font-size: .86rem; min-width: 34rem; }
-th { text-align: left; font-family: var(--f-mono); font-weight: 500; font-size: .67rem; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); padding: .7rem 1.25rem .5rem; border-bottom: 1px solid var(--line); }
-td { padding: .85rem 1.25rem; border-bottom: 1px solid var(--line); vertical-align: top; }
-tr:last-child td { border-bottom: 0; }
-tbody tr { transition: background .15s ease; }
-tbody tr:hover { background: #f7faf8; }
-td.num, th.num { text-align: right; font-variant-numeric: tabular-nums; font-family: var(--f-mono); white-space: nowrap; }
-.job { font-weight: 600; }
-.job-id { font-family: var(--f-mono); font-size: .74rem; color: var(--muted); display: block; font-weight: 400; }
-.srcs { font-family: var(--f-mono); font-size: .72rem; color: var(--muted); line-height: 1.5; }
-.srcs b { color: var(--ink); font-weight: 500; }
-.diff { color: var(--amt); display: block; font-size: .72rem; }
-.panel-foot { padding: .7rem 1.25rem; font-size: .78rem; color: var(--muted); background: #fafcfb; border-top: 1px solid var(--line); }
-
-.feed { list-style: none; margin: 0; padding: 0; }
-.feed li { display: grid; grid-template-columns: auto 1fr auto; gap: .2rem .9rem; align-items: start; padding: 1rem 1.25rem; border-bottom: 1px solid var(--line); }
-.feed li:last-child { border-bottom: 0; }
-.feed .pulse { margin-top: .4rem; grid-row: span 2; }
-.feed .t { font-weight: 600; font-size: .95rem; min-width: 0; }
-.feed .m { grid-column: 2; font-family: var(--f-mono); font-size: .74rem; color: var(--muted); overflow-wrap: anywhere; }
-.feed time { font-family: var(--f-mono); font-size: .72rem; color: var(--muted); white-space: nowrap; grid-row: 1; grid-column: 3; }
+/* capability marquee */
+.marquee-sec { padding-block: 1rem 5rem; }
+.marquee-label { text-align: center; font-family: var(--f-mono); font-size: .78rem; letter-spacing: .1em; text-transform: uppercase; color: var(--muted); margin-bottom: 1.25rem; }
+.marquee { overflow: hidden; -webkit-mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent); mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent); }
+.marquee + .marquee { margin-top: .75rem; }
+.track { display: flex; gap: .75rem; width: max-content; animation: slide 60s linear infinite; }
+.marquee.rev .track { animation-direction: reverse; animation-duration: 70s; }
+.marquee:hover .track { animation-play-state: paused; }
+.chip { flex: none; display: inline-flex; align-items: center; gap: .55rem; background: var(--surface); border: 1px solid var(--line); border-radius: 999px; padding: .6rem 1.1rem; font-family: var(--f-display); font-weight: 600; font-size: 1.05rem; letter-spacing: -0.01em; color: var(--ink); white-space: nowrap; }
+.chip i { width: .5rem; height: .5rem; border-radius: 50%; background: var(--accent-2); display: block; }
+.marquee.rev .chip i { background: var(--flag); box-shadow: 0 0 0 1px #e6c34a inset; }
+@keyframes slide { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+@media (prefers-reduced-motion: reduce) {
+  .track { animation: none; flex-wrap: wrap; width: auto; justify-content: center; }
+  .track .dup { display: none; }
+  .marquee { -webkit-mask-image: none; mask-image: none; }
+}
 
 /* ---------- process ---------- */
 .steps3 { display: grid; gap: 1rem; counter-reset: s; }
-@media (min-width: 900px) { .steps3 { grid-template-columns: repeat(3, 1fr); } }
+@media (min-width: 700px) { .steps3 { grid-template-columns: repeat(2, 1fr); } }
+@media (min-width: 1100px) { .steps3 { grid-template-columns: repeat(4, 1fr); } }
 .step { position: relative; border: 1px solid var(--line); border-radius: var(--r-lg); padding: 1.75rem 1.6rem; background: var(--surface); display: grid; gap: .75rem; align-content: start; }
 .step-n { font-family: var(--f-mono); font-size: .78rem; color: var(--accent-2); letter-spacing: .08em; }
 .step h3 { font-size: 1.5rem; font-weight: 700; }
@@ -424,11 +362,10 @@ footer .brand { font-size: 1rem; }
       Cluvane <span>Technologies</span>
     </a>
     <nav class="nav-links" aria-label="Sections">
-      <a class="hide-sm" href="#services">Services</a>
-      <a class="hide-sm" href="#work">Examples</a>
-      <a class="hide-sm" href="#process">Process</a>
+      <a class="hide-sm" href="#help">How we help</a>
+      <a class="hide-sm" href="#process">How it works</a>
       <a class="hide-sm" href="#about">About</a>
-      <a class="btn btn-primary btn-sm" href="#contact">Start a project</a>
+      <a class="btn btn-primary btn-sm" href="#contact">Get in touch</a>
     </nav>
   </div>
 </header>
@@ -438,260 +375,162 @@ footer .brand { font-size: 1rem; }
   <section class="hero">
     <div class="wrap hero-grid">
       <div class="hero-copy">
-        <span class="kicker"><b>Cluvane</b> Software, automation &amp; data services for small businesses</span>
-        <h1>Practical software for the work your <span class="hl">off-the-shelf</span> tools don't cover.</h1>
-        <p class="hero-sub">Custom apps, automated workflows, cleaner data, and honest advice on the tools you use. Built around how your business actually runs.</p>
+        <span class="kicker"><b>Cluvane</b> Software · automation · data</span>
+        <h1>Technology that fits the way <span class="hl">your business</span> works.</h1>
+        <p class="hero-sub">We build custom software, automations and data tools for businesses of every kind. Tell us what's slowing you down, and we'll work out the right fix together.</p>
         <div class="hero-cta">
-          <a class="btn btn-primary" href="#contact">Start a project
+          <a class="btn btn-primary" href="#contact">Tell us what you need
             <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
           </a>
-          <a class="btn btn-ghost" href="#work">See example work</a>
+          <a class="btn btn-ghost" href="#help">How we help</a>
         </div>
         <div class="hero-note">
-          <span><svg width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8.5l3 3 7-7" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>Works with the files and tools you already use</span>
-          <span><svg width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8.5l3 3 7-7" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>Written plan and quote before work starts</span>
+          <span><svg width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8.5l3 3 7-7" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>Any industry, any size</span>
+          <span><svg width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8.5l3 3 7-7" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>Every project starts with a conversation</span>
         </div>
       </div>
 
-      <div class="stage" aria-label="Sample of a custom internal tool">
+      <div class="stage" aria-label="Illustration of the kind of tools we build">
         <div class="window">
           <div class="win-bar">
             <div class="dots" aria-hidden="true"><i></i><i></i><i></i></div>
-            <div class="win-title">Field Ops · internal tool</div>
+            <div class="win-title">Your business · custom tool</div>
           </div>
           <div class="app">
             <div class="app-side" aria-hidden="true">
-              <div class="item on"><i></i>Jobs</div>
-              <div class="item"><i></i>Invoices</div>
-              <div class="item"><i></i>Checks</div>
+              <div class="item on"><i></i>Overview</div>
+              <div class="item"><i></i>Requests</div>
               <div class="item"><i></i>Customers</div>
-              <div class="item"><i></i>Settings</div>
+              <div class="item"><i></i>Automations</div>
+              <div class="item"><i></i>Reports</div>
             </div>
             <div class="app-main">
               <div class="app-head">
-                <h4>This week's jobs</h4>
-                <span class="tag-sample">Sample data</span>
+                <h4>Good morning</h4>
+                <span class="tag-sample">Example</span>
               </div>
               <div class="tiles">
-                <div class="tile"><small>Completed</small><strong>24</strong></div>
-                <div class="tile"><small>Scheduled</small><strong>11</strong></div>
-                <div class="tile warn"><small>Not invoiced</small><strong>2</strong></div>
+                <div class="tile"><small>New requests</small><strong>7</strong></div>
+                <div class="tile"><small>In progress</small><strong>12</strong></div>
+                <div class="tile warn"><small>Needs a look</small><strong>2</strong></div>
               </div>
               <div class="rows">
-                <div class="r h"><span>Job</span><span>Customer</span><span>Status</span></div>
-                <div class="r"><span class="id">J-24117</span><span class="nm">Okafor residence</span><span class="st need">Needs invoice</span></div>
-                <div class="r"><span class="id">J-24152</span><span class="nm">Linden St. duplex</span><span class="st done">Invoiced</span></div>
-                <div class="r"><span class="id">J-24189</span><span class="nm">Brightwater Dental</span><span class="st done">Invoiced</span></div>
-                <div class="r"><span class="id">J-24210</span><span class="nm">Harlow Bakery</span><span class="st sched">Thu 9:00</span></div>
+                <div class="r h"><span>Ref</span><span>Item</span><span>Status</span></div>
+                <div class="r"><span class="id">R-1042</span><span class="nm">Quote request · Harlow Bakery</span><span class="st sched">New</span></div>
+                <div class="r"><span class="id">R-1039</span><span class="nm">Monthly report · Finance</span><span class="st done">Sent</span></div>
+                <div class="r"><span class="id">R-1037</span><span class="nm">Customer import · 2 duplicates</span><span class="st need">Review</span></div>
+                <div class="r"><span class="id">R-1035</span><span class="nm">Order sync · Shop to accounting</span><span class="st done">Done</span></div>
               </div>
             </div>
           </div>
         </div>
 
         <div class="float f1" aria-hidden="true">
-          <div class="ft"><span class="pulse red"></span>Daily sales file didn't arrive</div>
-          <div class="fm">sales_2026-11-28.csv · due 7:00 AM</div>
+          <div class="ft"><span class="pulse green"></span>Automation finished</div>
+          <div class="fm">38 orders copied to accounting · 6:02 AM</div>
         </div>
         <div class="float f2" aria-hidden="true">
-          <div class="ft"><span class="pulse amber"></span>Jobs vs. invoices: 4 to review</div>
-          <div class="chips"><span class="pill p-miss">2 no invoice</span><span class="pill p-dup">1 duplicate</span><span class="pill p-amt">1 amount</span></div>
+          <div class="ft"><span class="pulse amber"></span>2 records need a look</div>
+          <div class="fm">possible duplicates in customer list</div>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- SERVICES -->
-  <section class="section" id="services">
+  <!-- PROBLEMS -->
+  <section class="section" id="help">
     <div class="wrap">
       <div class="sec-head reveal">
-        <span class="eyebrow">What I build</span>
-        <h2>One partner for the software and data in between.</h2>
-        <p>Most small businesses run on a few good tools plus a lot of spreadsheets, exports and copy-paste. That in-between work is where time goes and things get missed. Here is how I help.</p>
+        <span class="eyebrow">How we help</span>
+        <h2>Does any of this sound familiar?</h2>
+        <p>Most businesses don't need more software. They need the software, data and routines they already have to work together. That's what we do.</p>
       </div>
 
-      <div class="bento">
-        <article class="card b-apps reveal">
-          <div class="apps-inner">
-            <div class="card-top">
-              <span class="svc-tag">Build</span>
-              <h3>Custom software</h3>
-              <p>Small web apps built around how your team works, for the jobs your off-the-shelf software doesn't quite fit.</p>
-              <ul class="list">
-                <li>Internal tools &amp; dashboards</li><li>Customer portals</li><li>Booking &amp; intake forms</li><li>Spreadsheet-to-app</li><li>Websites</li><li>Prototypes</li>
-              </ul>
-            </div>
-            <div class="mini-form" aria-hidden="true">
-              <div class="mf-h">New service request <span class="tag-sample">Sample</span></div>
-              <div class="field"><label>Customer</label><div>Harlow Bakery</div></div>
-              <div class="field-row">
-                <div class="field"><label>Type</label><div>Repair</div></div>
-                <div class="field"><label>Preferred day</label><div>Thu, Dec 3</div></div>
-              </div>
-              <div class="field"><label>Notes</label><div>Walk-in cooler not holding temp</div></div>
-              <span class="mf-btn">Create job</span>
-            </div>
-          </div>
+      <div class="problems">
+        <article class="prob reveal">
+          <span class="prob-ic" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 7v5l3 2"/><circle cx="12" cy="12" r="9"/></svg></span>
+          <h3>Too much is done by hand</h3>
+          <p>Re-typing, copying between spreadsheets, and checking the same things every week.</p>
         </article>
-
-        <article class="card b-data reveal">
-          <div class="card-top">
-            <span class="svc-tag">Automate</span>
-            <h3>Workflow &amp; integrations</h3>
-            <p>Connect the tools you already pay for and take the copy-paste out of your week.</p>
-            <ul class="list">
-              <li>Tool-to-tool integrations</li><li>Document processing</li><li>Automated drafting</li><li>Scheduled reports</li><li>Website help desk</li>
-            </ul>
-          </div>
-          <div class="doc" aria-hidden="true">
-            <div class="doc-in"><span class="doc-ic">PDF</span><span>invoice_7781.pdf</span></div>
-            <div class="doc-out">
-              <div><span>Vendor</span><b>Ridgeline Supply</b></div>
-              <div><span>Total</span><b>$1,206.40</b></div>
-              <div><span>Due</span><b>Dec 15</b></div>
-            </div>
-          </div>
+        <article class="prob reveal">
+          <span class="prob-ic" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="6" cy="12" r="3"/><circle cx="18" cy="6" r="3"/><circle cx="18" cy="18" r="3"/><path d="M9 11l6-4M9 13l6 4"/></svg></span>
+          <h3>Your tools don't talk to each other</h3>
+          <p>The same customer, order or invoice gets entered in three different places.</p>
         </article>
-
-        <article class="card b-int reveal">
-          <div class="card-top">
-            <span class="svc-tag">Data</span>
-            <h3>Cleanup, reconciliation &amp; insight</h3>
-            <p>Get your records clean, matched across systems, and watched, so problems surface before they cost you.</p>
-            <ul class="list">
-              <li>Cleanup &amp; remediation</li><li>System migrations</li><li>Reconciliation &amp; audits</li><li>Reporting</li><li>Monitoring &amp; alerts</li>
-            </ul>
-          </div>
-          <div class="merge" aria-hidden="true">
-            <div class="m"><s>ACME Plumbing</s><span class="src">crm row 88</span></div>
-            <div class="m"><s>Acme Plumbing LLC</s><span class="src">billing row 412</span></div>
-            <div class="m"><span>Merged: Acme Plumbing LLC</span><span>✓</span></div>
-          </div>
+        <article class="prob reveal">
+          <span class="prob-ic" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="3"/><path d="M3 9h18M8 4v5"/></svg></span>
+          <h3>You have an idea for an app</h3>
+          <p>A portal, tracker, booking tool or dashboard you can't find off the shelf.</p>
         </article>
-
-        <article class="card b-mon reveal">
-          <div class="card-top">
-            <span class="svc-tag">Advise</span>
-            <h3>Technology help</h3>
-            <p>A practical second opinion on your tools and processes, plus the setup and support to make changes stick.</p>
-            <ul class="list">
-              <li>Process review</li><li>Software selection &amp; setup</li><li>Documentation &amp; training</li><li>Ongoing support</li>
-            </ul>
-          </div>
-          <div class="checklist" aria-hidden="true">
-            <div class="ck done"><i>✓</i>Map how invoices get created today</div>
-            <div class="ck done"><i>✓</i>Flag steps done twice</div>
-            <div class="ck"><i></i>Recommend what to automate first</div>
-          </div>
+        <article class="prob reveal">
+          <span class="prob-ic" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19V9M10 19V5M16 19v-7M22 19H2"/></svg></span>
+          <h3>You can't trust your numbers</h3>
+          <p>Duplicates, gaps, and reports that don't agree with each other.</p>
+        </article>
+        <article class="prob reveal">
+          <span class="prob-ic" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 10a6 6 0 0 1 12 0c0 5 2 6 2 7H4c0-1 2-2 2-7z"/><path d="M10 20a2 2 0 0 0 4 0"/></svg></span>
+          <h3>Things slip through the cracks</h3>
+          <p>Missed follow-ups, late files, and mistakes found weeks after they happen.</p>
+        </article>
+        <article class="prob wild reveal">
+          <span class="prob-ic" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.6.3-1 .9-1 1.6V14M12 17.5v.01"/></svg></span>
+          <h3>Something else entirely</h3>
+          <p>You know something should be easier but aren't sure what the fix is. That's a fine place to start. <a href="#contact">Tell us about it →</a></p>
         </article>
       </div>
+
+      <p class="after-note reveal">If it involves software, data or a process you repeat, <strong>we can probably help</strong>. We'll work out the specifics with you.</p>
     </div>
   </section>
 
-  <!-- EXAMPLES -->
-  <section class="section examples" id="work">
-    <div class="wrap">
-      <div class="sec-head reveal">
-        <span class="eyebrow">Example work</span>
-        <h2>What it looks like in practice.</h2>
-        <p>Two examples of the kind of thing I build. The data shown is invented.</p>
-      </div>
-
-      <div class="ex">
-        <div class="ex-copy reveal">
-          <span class="ex-label">Data reconciliation</span>
-          <h3>Find the jobs that never got invoiced.</h3>
-          <p>Bookkeepers often export <strong>completed jobs</strong> and <strong>invoices</strong>, then compare them by hand. This does the comparison for you and returns a list you can review. Each item points back to the original rows so you can check it.</p>
-          <ol class="ex-steps">
-            <li><b>1</b><div><h4>Send two exports</h4><p>Completed jobs and invoices, as CSV or Excel.</p></div></li>
-            <li><b>2</b><div><h4>Get a mismatch report</h4><p>Delivered within two business days.</p></div></li>
-            <li><b>3</b><div><h4>Fix what matters</h4><p>Work through the list, and tell me what it missed.</p></div></li>
-          </ol>
-        </div>
-
-        <figure class="panel reveal" aria-label="Sample mismatch report">
-          <div class="panel-head">
-            <div>
-              <h4>Mismatch report · November</h4>
-              <p class="files">completed_jobs_nov.csv ↔ invoices_nov.xlsx</p>
-            </div>
-            <span class="tag-sample">Sample · invented data</span>
-          </div>
-          <div class="tally">
-            <span class="pill p-miss">2 no invoice</span>
-            <span class="pill p-dup">1 duplicate</span>
-            <span class="pill p-amt">1 amount differs</span>
-          </div>
-          <div class="table-scroll">
-            <table>
-              <thead><tr><th>Issue</th><th>Job</th><th class="num">Amount</th><th>Source rows</th></tr></thead>
-              <tbody>
-                <tr><td><span class="pill p-miss">No invoice</span></td><td><span class="job">Okafor residence<span class="job-id">J-24117 · water heater swap</span></span></td><td class="num">$1,840.00</td><td class="srcs"><b>jobs</b> row 118<br>invoices: none found</td></tr>
-                <tr><td><span class="pill p-dup">Duplicate</span></td><td><span class="job">Linden St. duplex<span class="job-id">J-24152 · panel upgrade</span></span></td><td class="num">$2,275.00 ×2</td><td class="srcs"><b>invoices</b> rows 61, 77<br>INV-3391, INV-3407</td></tr>
-                <tr><td><span class="pill p-amt">Amount</span></td><td><span class="job">Brightwater Dental<span class="job-id">J-24189 · rooftop unit service</span></span></td><td class="num">$960.00<span class="diff">billed $690.00</span></td><td class="srcs"><b>jobs</b> row 203<br><b>invoices</b> row 84</td></tr>
-                <tr><td><span class="pill p-miss">No invoice</span></td><td><span class="job">Reyes kitchen<span class="job-id">J-24203 · disposal install</span></span></td><td class="num">$415.00</td><td class="srcs"><b>jobs</b> row 231<br>invoices: none found</td></tr>
-              </tbody>
-            </table>
-          </div>
-          <figcaption class="panel-foot">Every job, customer and invoice number above is made up for illustration.</figcaption>
-        </figure>
-      </div>
-
-      <div class="ex flip">
-        <div class="ex-copy reveal">
-          <span class="ex-label">Monitoring &amp; alerts</span>
-          <h3>A short list each morning of what needs a look.</h3>
-          <p>Scheduled checks run before your day starts. They look for files that didn't arrive, feeds that stopped or sent bad rows, and reconciliations with open items. You get one short summary instead of discovering problems at month-end.</p>
-          <ol class="ex-steps">
-            <li><b>1</b><div><h4>Pick what to watch</h4><p>Files, feeds, totals, or anything you check by hand today.</p></div></li>
-            <li><b>2</b><div><h4>Set the rules</h4><p>When it's due, what counts as wrong, and who should hear about it.</p></div></li>
-            <li><b>3</b><div><h4>Get the summary</h4><p>By email each morning, with a link back to the details.</p></div></li>
-          </ol>
-        </div>
-
-        <figure class="panel reveal" aria-label="Sample morning checks summary">
-          <div class="panel-head">
-            <div>
-              <h4>This morning's checks</h4>
-              <p class="files">Monday · 6 checks ran · 3 need attention</p>
-            </div>
-            <span class="tag-sample">Sample</span>
-          </div>
-          <ol class="feed">
-            <li><span class="pulse red"></span><span class="t">Daily sales file didn't arrive</span><time>7:00 AM</time><span class="m">sales_2026-11-28.csv · expected by 7:00 AM</span></li>
-            <li><span class="pulse amber"></span><span class="t">Jobs vs. invoices: 4 items to review</span><time>6:30 AM</time><span class="m">2 no invoice · 1 duplicate · 1 amount differs</span></li>
-            <li><span class="pulse amber"></span><span class="t">Customer list: 3 possible duplicates</span><time>6:15 AM</time><span class="m">matched on phone number and address</span></li>
-            <li><span class="pulse green"></span><span class="t">Scheduling feed back to normal</span><time>6:05 AM</time><span class="m">186 rows synced · 0 rejected</span></li>
-          </ol>
-          <figcaption class="panel-foot">File names, times and counts are invented for illustration.</figcaption>
-        </figure>
+  <!-- CAPABILITIES -->
+  <section class="marquee-sec" aria-label="Things we build">
+    <p class="marquee-label">Some of what we build</p>
+    <div class="marquee" aria-hidden="true">
+      <div class="track">
+        <span class="chip"><i></i>Custom apps</span><span class="chip"><i></i>Internal tools</span><span class="chip"><i></i>Client portals</span><span class="chip"><i></i>Dashboards</span><span class="chip"><i></i>Booking &amp; intake forms</span><span class="chip"><i></i>Websites</span><span class="chip"><i></i>Spreadsheet-to-app</span><span class="chip"><i></i>Prototypes</span>
+        <span class="chip dup"><i></i>Custom apps</span><span class="chip dup"><i></i>Internal tools</span><span class="chip dup"><i></i>Client portals</span><span class="chip dup"><i></i>Dashboards</span><span class="chip dup"><i></i>Booking &amp; intake forms</span><span class="chip dup"><i></i>Websites</span><span class="chip dup"><i></i>Spreadsheet-to-app</span><span class="chip dup"><i></i>Prototypes</span>
       </div>
     </div>
+    <div class="marquee rev" aria-hidden="true">
+      <div class="track">
+        <span class="chip"><i></i>Automations</span><span class="chip"><i></i>Integrations</span><span class="chip"><i></i>Document processing</span><span class="chip"><i></i>Data cleanup</span><span class="chip"><i></i>System migrations</span><span class="chip"><i></i>Reporting</span><span class="chip"><i></i>Monitoring &amp; alerts</span><span class="chip"><i></i>Software setup &amp; training</span>
+        <span class="chip dup"><i></i>Automations</span><span class="chip dup"><i></i>Integrations</span><span class="chip dup"><i></i>Document processing</span><span class="chip dup"><i></i>Data cleanup</span><span class="chip dup"><i></i>System migrations</span><span class="chip dup"><i></i>Reporting</span><span class="chip dup"><i></i>Monitoring &amp; alerts</span><span class="chip dup"><i></i>Software setup &amp; training</span>
+      </div>
+    </div>
+    <p class="sr-only">Custom apps, internal tools, client portals, dashboards, booking and intake forms, websites, spreadsheet-to-app conversions, prototypes, automations, integrations, document processing, data cleanup, system migrations, reporting, monitoring and alerts, software setup and training.</p>
   </section>
 
   <!-- PROCESS -->
-  <section class="section" id="process">
+  <section class="section" id="process" style="padding-top:2rem">
     <div class="wrap">
       <div class="sec-head reveal">
-        <span class="eyebrow">How we work together</span>
-        <h2>Start small, ship something useful, keep it running.</h2>
+        <span class="eyebrow">How it works</span>
+        <h2>Start with a conversation. End with something that works.</h2>
       </div>
       <div class="steps3">
         <div class="step reveal">
-          <span class="step-n">STEP 01</span>
-          <h3>Discover</h3>
-          <p>A short call and a look at your current files and tools. You get a written plan and a quote before any work starts.</p>
-          <div class="bar" aria-hidden="true"><i style="width:33%"></i></div>
+          <span class="step-n">01</span>
+          <h3>Talk</h3>
+          <p>Tell us what's frustrating, slow or missing. No technical knowledge needed.</p>
+          <div class="bar" aria-hidden="true"><i style="width:25%"></i></div>
         </div>
         <div class="step reveal">
-          <span class="step-n">STEP 02</span>
+          <span class="step-n">02</span>
+          <h3>Plan</h3>
+          <p>We look at your current tools and data, then send a written plan and quote before any work starts.</p>
+          <div class="bar" aria-hidden="true"><i style="width:50%"></i></div>
+        </div>
+        <div class="step reveal">
+          <span class="step-n">03</span>
           <h3>Build</h3>
-          <p>I build in small pieces and show you working software early, using your real data wherever possible.</p>
-          <div class="bar" aria-hidden="true"><i style="width:66%"></i></div>
+          <p>We build in small pieces and show you working results early, so there are no surprises.</p>
+          <div class="bar" aria-hidden="true"><i style="width:75%"></i></div>
         </div>
         <div class="step reveal">
-          <span class="step-n">STEP 03</span>
+          <span class="step-n">04</span>
           <h3>Support</h3>
-          <p>After launch I keep it running, with fixes, small changes and monitoring so problems surface early.</p>
+          <p>After launch we keep it running, with fixes, improvements and help when you need it.</p>
           <div class="bar" aria-hidden="true"><i style="width:100%"></i></div>
         </div>
       </div>
@@ -702,15 +541,15 @@ footer .brand { font-size: 1rem; }
   <section class="section" id="about" style="padding-top:2rem">
     <div class="wrap about-grid">
       <div class="reveal">
-        <span class="eyebrow">Who's behind it</span>
-        <h2 style="margin-top:1rem">A developer who's at home in messy records.</h2>
+        <span class="eyebrow">About us</span>
+        <h2 style="margin-top:1rem">Small studio. Dependable work.</h2>
       </div>
       <div class="about-body reveal">
-        <p>I'm Craig. My background is in reconciling healthcare data, where messy records are the norm. Now I build small, dependable software for businesses that have outgrown spreadsheets but don't need an enterprise system.</p>
+        <p>Cluvane Technologies is a small software studio led by Craig, a developer with a background in reconciling healthcare data, where messy records are the norm. We build practical tools that do their job well and are easy to live with.</p>
         <ul class="principles">
-          <li>Every result shows its work, so you can check it.</li>
-          <li>Tools are sized to the problem, not the other way around.</li>
-          <li>You talk to the person who builds it.</li>
+          <li>We start from your problem, not from a product to sell you.</li>
+          <li>We size the solution to the job. Sometimes that's a full app, sometimes a small fix.</li>
+          <li>You talk directly with the people building it.</li>
         </ul>
         <p class="sig">Craig <span>· Founder, Cluvane Technologies LLC</span></p>
       </div>
@@ -722,8 +561,8 @@ footer .brand { font-size: 1rem; }
     <div class="wrap">
       <div class="cta-card reveal">
         <div>
-          <h2>What are you still doing by hand?</h2>
-          <p>Tell me about the spreadsheet, export or manual check that eats your week. I'll tell you honestly whether software can help.</p>
+          <h2>Tell us what you're working on.</h2>
+          <p>A process that takes too long, an idea for a tool, data you can't make sense of. Send a few lines and we'll reply with how we could help.</p>
         </div>
         <div class="cta-box">
           <small>Email</small>
@@ -731,8 +570,7 @@ footer .brand { font-size: 1rem; }
             <a class="email" id="email" href="mailto:hello@cluvanetech.com">hello@cluvanetech.com</a>
             <button class="copy" id="copy-email" type="button">Copy</button>
           </div>
-          <span class="pilot-note">Now booking a few fixed-price pilot projects this winter.</span>
-          <a class="btn btn-light" href="mailto:hello@cluvanetech.com?subject=Project%20inquiry">Start a project
+          <a class="btn btn-light" href="mailto:hello@cluvanetech.com?subject=Project%20inquiry">Start the conversation
             <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
           </a>
         </div>
