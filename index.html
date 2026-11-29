@@ -3,40 +3,56 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="color-scheme" content="light">
 <title>Cluvane Technologies</title>
-<meta name="description" content="Cluvane Technologies builds dependable tools, integrations, automations and monitoring for messy business data.">
+<meta name="description" content="Cluvane Technologies builds custom software and data solutions for small businesses: small apps and internal tools, data cleanup and reconciliation, integrations and automation, and monitoring and alerts.">
+<meta property="og:title" content="Cluvane Technologies">
+<meta property="og:description" content="Practical software for the work your off-the-shelf tools don't cover.">
+<meta name="color-scheme" content="light">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230f6b55'/%3E%3Cpath d='M8 11h10M8 16h16M8 21h8' stroke='white' stroke-width='2.6' stroke-linecap='round'/%3E%3Ccircle cx='23' cy='21' r='2.8' fill='%23ffd95a'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@500;600;700;800&family=Public+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500..800&family=Geist:wght@400..600&family=Geist+Mono:wght@400;500&display=swap">
 <style>
-/* Layout: general promise beside a sample alert feed, three service cards, then one worked example (reconciliation) with its report */
+/* Layout: studio site. Glass nav, gradient-and-grain hero with a layered product mockup, bento services grid,
+   two alternating worked examples, a three-step process, about, and a dark contact card.
+   Single light look by choice: every color is set explicitly so it reads the same in any OS theme. */
 :root {
   color-scheme: light;
-  --bg: #f5f7f6;
+  --bg: #f6f8f7;
+  --bg-2: #edf2ef;
   --surface: #ffffff;
-  --ink: #15231f;
-  --muted: #56655f;
-  --rule: #dde4e1;
-  --accent: #1d5c4a;
-  --accent-soft: #e3efea;
-  --flag: #fff1b8;
-  --flag-ink: #6b5400;
-  --miss: #b3402f;
-  --miss-soft: #fbe9e5;
-  --dup: #7a4fb3;
-  --dup-soft: #f0e9f9;
-  --amt: #a86510;
-  --amt-soft: #fbefdd;
-  --ok: #2c7a52;
-  --ok-soft: #e2f2e8;
-  --shadow: 0 1px 2px rgba(21,35,31,.06), 0 12px 32px -12px rgba(21,35,31,.18);
-  --f-display: "Schibsted Grotesk", "Helvetica Neue", Arial, sans-serif;
-  --f-body: "Public Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
-  --f-mono: "IBM Plex Mono", ui-monospace, "SFMono-Regular", Menlo, monospace;
+  --ink: #0c1814;
+  --ink-2: #24352f;
+  --muted: #5a6b64;
+  --line: #e0e7e3;
+  --line-2: #cfd9d4;
+  --accent: #0f6b55;
+  --accent-2: #12886b;
+  --accent-soft: #e2f1eb;
+  --mint: #7fe0bd;
+  --flag: #ffd95a;
+  --flag-soft: #fff4c7;
+  --flag-ink: #6a5200;
+  --miss: #c2412d; --miss-soft: #fdebe7;
+  --dup: #7547b8; --dup-soft: #f1eafb;
+  --amt: #b26a0c; --amt-soft: #fcf0dd;
+  --ok: #18865a; --ok-soft: #e0f4ea;
+  --night: #0a1511;
+  --night-2: #13241e;
+  --night-ink: #e9f3ef;
+  --night-muted: #a7bab2;
+  --shadow-sm: 0 1px 2px rgba(12,24,20,.06), 0 2px 6px rgba(12,24,20,.04);
+  --shadow-lg: 0 2px 4px rgba(12,24,20,.04), 0 24px 60px -20px rgba(12,40,32,.28);
+  --f-display: "Bricolage Grotesque", "Helvetica Neue", Arial, sans-serif;
+  --f-body: "Geist", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --f-mono: "Geist Mono", ui-monospace, "SFMono-Regular", Menlo, monospace;
+  --r-lg: 20px;
+  --r-md: 14px;
+  --r-sm: 8px;
 }
 
 * { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
 body {
   margin: 0;
   background: var(--bg);
@@ -45,338 +61,681 @@ body {
   font-size: 1.0625rem;
   line-height: 1.6;
   -webkit-font-smoothing: antialiased;
+  overflow-x: clip;
 }
 .wrap {
-  max-width: 72rem;
+  max-width: 76rem;
   margin: 0 auto;
-  padding-left: max(16px, env(safe-area-inset-left, 0px));
-  padding-right: max(16px, env(safe-area-inset-right, 0px));
+  padding-left: max(20px, env(safe-area-inset-left, 0px));
+  padding-right: max(20px, env(safe-area-inset-right, 0px));
 }
-@media (min-width: 640px) {
-  .wrap { padding-left: max(32px, env(safe-area-inset-left, 0px)); padding-right: max(32px, env(safe-area-inset-right, 0px)); }
+@media (min-width: 720px) {
+  .wrap { padding-left: max(40px, env(safe-area-inset-left, 0px)); padding-right: max(40px, env(safe-area-inset-right, 0px)); }
 }
-h1, h2, h3 { font-family: var(--f-display); text-wrap: balance; margin: 0; letter-spacing: -0.015em; }
+h1, h2, h3, h4 { font-family: var(--f-display); margin: 0; text-wrap: balance; letter-spacing: -0.025em; color: var(--ink); }
 p { margin: 0; }
 a { color: var(--accent); }
-:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 4px; }
-.eyebrow { font-family: var(--f-mono); font-size: .78rem; letter-spacing: .08em; text-transform: uppercase; color: var(--accent); }
-.sample-tag { font-family: var(--f-mono); font-size: .7rem; text-transform: uppercase; letter-spacing: .07em; color: var(--flag-ink); background: var(--flag); padding: .2rem .5rem; border-radius: 4px; white-space: nowrap; }
+:focus-visible { outline: 2px solid var(--accent-2); outline-offset: 3px; border-radius: 6px; }
+.mono { font-family: var(--f-mono); }
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 
-/* header */
-.top { padding-block: 1.25rem; }
-.top .wrap { display: flex; align-items: center; justify-content: space-between; gap: 1rem; flex-wrap: wrap; }
-.brand { display: flex; align-items: center; gap: .6rem; font-family: var(--f-display); font-weight: 700; font-size: 1.125rem; color: var(--ink); text-decoration: none; }
+/* ---------- nav ---------- */
+body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-area-inset-top, 0px); z-index: 60; background: rgba(246,248,247,.85); }
+.nav {
+  position: sticky; top: env(safe-area-inset-top, 0px); z-index: 50;
+  background: rgba(246,248,247,.72);
+  backdrop-filter: saturate(160%) blur(14px);
+  -webkit-backdrop-filter: saturate(160%) blur(14px);
+  border-bottom: 1px solid transparent;
+  transition: border-color .2s ease;
+}
+.nav.scrolled { border-bottom-color: var(--line); }
+.nav .wrap { display: flex; align-items: center; justify-content: space-between; gap: 1rem; height: 4rem; }
+.brand { display: flex; align-items: center; gap: .6rem; text-decoration: none; color: var(--ink); font-family: var(--f-display); font-weight: 700; font-size: 1.15rem; letter-spacing: -0.02em; }
 .brand svg { flex: none; }
 .brand span { color: var(--muted); font-weight: 500; }
-.nav { display: flex; gap: 1.25rem; flex-wrap: wrap; font-family: var(--f-display); font-weight: 600; font-size: .95rem; }
-.nav a { color: var(--muted); text-decoration: none; }
-.nav a:hover { color: var(--ink); }
-.nav a.nav-cta { color: var(--accent); border-bottom: 1.5px solid currentColor; padding-bottom: 1px; }
-@media (max-width: 520px) { .nav a:not(.nav-cta) { display: none; } }
+.nav-links { display: flex; align-items: center; gap: 1.75rem; font-size: .95rem; }
+.nav-links a { color: var(--ink-2); text-decoration: none; font-weight: 500; }
+.nav-links a:hover { color: var(--accent); }
+.nav-links a.btn, .nav-links a.btn:hover { color: #fff; }
+@media (max-width: 820px) { .nav-links a.hide-sm { display: none; } }
 
-/* hero */
-.hero { padding-block: 2.5rem 4.5rem; }
-.hero .wrap { display: grid; gap: 3rem; align-items: center; }
-@media (min-width: 960px) { .hero .wrap { grid-template-columns: 6fr 5fr; gap: 4rem; } }
-.hero-copy { min-width: 0; display: grid; gap: 1.5rem; }
-.hero h1 { font-size: clamp(2.4rem, 5.2vw, 3.6rem); line-height: 1.05; font-weight: 800; }
-.hero h1 em { font-style: normal; background: linear-gradient(transparent 58%, var(--flag) 58%, var(--flag) 92%, transparent 92%); }
-.lede { color: var(--muted); max-width: 36rem; font-size: 1.125rem; }
-.cta-row { display: flex; flex-wrap: wrap; gap: .75rem 1.25rem; align-items: center; }
 .btn {
-  display: inline-block; font-family: var(--f-display); font-weight: 600; font-size: 1rem;
-  background: var(--accent); color: var(--bg); text-decoration: none;
-  padding: .8rem 1.3rem; border-radius: 8px; transition: transform .15s ease;
+  display: inline-flex; align-items: center; gap: .5rem;
+  font-family: var(--f-body); font-weight: 600; font-size: .98rem;
+  text-decoration: none; border-radius: 999px; padding: .75rem 1.25rem;
+  transition: transform .18s ease, box-shadow .18s ease, background .18s ease;
+  border: 0; cursor: pointer; white-space: nowrap;
 }
-.btn:hover { transform: translateY(-1px); }
-.link-arrow { font-family: var(--f-display); font-weight: 600; color: var(--accent); text-decoration: none; }
-.link-arrow:hover { text-decoration: underline; }
+.btn-primary { background: var(--ink); color: #fff; box-shadow: 0 1px 0 rgba(255,255,255,.12) inset, 0 8px 20px -8px rgba(12,24,20,.5); }
+.btn-primary:hover { transform: translateY(-1px); box-shadow: 0 1px 0 rgba(255,255,255,.12) inset, 0 12px 26px -10px rgba(12,24,20,.55); }
+.btn-ghost { background: var(--surface); color: var(--ink); border: 1px solid var(--line-2); }
+.btn-ghost:hover { border-color: var(--ink-2); }
+.btn-sm { padding: .55rem 1rem; font-size: .9rem; }
+.btn svg { flex: none; }
 
-/* sample alert feed */
-.feed { min-width: 0; background: var(--surface); border: 1px solid var(--rule); border-radius: 12px; box-shadow: var(--shadow); overflow: hidden; }
-.feed-head { display: flex; justify-content: space-between; align-items: center; gap: 1rem; flex-wrap: wrap; padding: .9rem 1.25rem; border-bottom: 1px solid var(--rule); }
-.feed-head h2 { font-size: .95rem; font-weight: 700; }
-.feed ol { list-style: none; margin: 0; padding: 0; }
-.feed li { display: grid; grid-template-columns: auto 1fr; gap: .25rem .85rem; padding: 1rem 1.25rem; border-bottom: 1px solid var(--rule); }
-.feed li:last-child { border-bottom: 0; }
-.dot { width: .65rem; height: .65rem; border-radius: 50%; margin-top: .45rem; grid-row: span 2; }
-.dot.miss { background: var(--miss); box-shadow: 0 0 0 4px var(--miss-soft); }
-.dot.amt { background: var(--amt); box-shadow: 0 0 0 4px var(--amt-soft); }
-.dot.ok { background: var(--ok); box-shadow: 0 0 0 4px var(--ok-soft); }
-.feed-title { font-weight: 600; font-size: .95rem; min-width: 0; }
-.feed-meta { font-family: var(--f-mono); font-size: .74rem; color: var(--muted); overflow-wrap: anywhere; }
+/* ---------- hero ---------- */
+.hero { position: relative; padding-block: 4.5rem 5rem; isolation: isolate; }
+.hero::before {
+  content: ""; position: absolute; inset: -4rem 0 0; z-index: -2;
+  background:
+    radial-gradient(60rem 30rem at 85% 10%, rgba(127,224,189,.38), transparent 60%),
+    radial-gradient(40rem 26rem at 5% 30%, rgba(255,217,90,.22), transparent 60%),
+    linear-gradient(180deg, var(--bg) 0%, var(--bg-2) 100%);
+}
+.hero::after {
+  content: ""; position: absolute; inset: -4rem 0 0; z-index: -1; pointer-events: none;
+  background-image:
+    linear-gradient(to right, rgba(12,24,20,.05) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(12,24,20,.05) 1px, transparent 1px),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 .5 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.35'/%3E%3C/svg%3E");
+  background-size: 56px 56px, 56px 56px, 160px 160px;
+  -webkit-mask-image: linear-gradient(180deg, #000 0%, #000 55%, transparent 100%);
+  mask-image: linear-gradient(180deg, #000 0%, #000 55%, transparent 100%);
+}
+.hero-grid { display: grid; gap: 3.5rem; align-items: center; }
+@media (min-width: 1040px) { .hero-grid { grid-template-columns: 1fr 1.05fr; gap: 3rem; } }
+.hero-copy { display: grid; gap: 1.6rem; min-width: 0; }
+.kicker {
+  justify-self: start; display: inline-flex; align-items: center; gap: .55rem;
+  background: var(--surface); border: 1px solid var(--line); border-radius: 999px;
+  padding: .35rem .85rem .35rem .4rem; font-size: .85rem; font-weight: 500; color: var(--ink-2);
+  box-shadow: var(--shadow-sm);
+}
+.kicker b { background: var(--accent-soft); color: var(--accent); font-weight: 600; border-radius: 999px; padding: .1rem .55rem; font-size: .78rem; }
+.hero h1 { font-size: clamp(2.6rem, 6vw, 4.4rem); line-height: 1.02; font-weight: 750; letter-spacing: -0.035em; }
+.hero h1 .hl { position: relative; white-space: nowrap; }
+.hero h1 .hl::after { content: ""; position: absolute; left: -.06em; right: -.06em; bottom: .06em; height: .32em; background: var(--flag); z-index: -1; border-radius: 3px; transform: skewX(-8deg); }
+.hero-sub { font-size: 1.2rem; color: var(--muted); max-width: 34rem; line-height: 1.55; }
+.hero-cta { display: flex; flex-wrap: wrap; gap: .75rem; align-items: center; }
+.hero-note { display: flex; flex-wrap: wrap; gap: .5rem 1.25rem; font-size: .9rem; color: var(--muted); }
+.hero-note span { display: inline-flex; align-items: center; gap: .4rem; }
+.hero-note svg { color: var(--accent-2); }
 
-/* sections */
-section.block { padding-block: 4.5rem; border-top: 1px solid var(--rule); }
-.section-head { display: grid; gap: .75rem; max-width: 40rem; margin-bottom: 2.5rem; }
-.section-head h2 { font-size: clamp(1.7rem, 3.2vw, 2.25rem); font-weight: 700; }
-.section-head p { color: var(--muted); }
+/* product mockup */
+.stage { position: relative; min-width: 0; padding-block: 1.5rem; }
+.window {
+  background: var(--surface); border: 1px solid var(--line); border-radius: var(--r-lg);
+  box-shadow: var(--shadow-lg); overflow: hidden;
+}
+.win-bar { display: flex; align-items: center; gap: .75rem; padding: .7rem 1rem; border-bottom: 1px solid var(--line); background: linear-gradient(180deg, #fbfcfb, #f4f7f5); }
+.dots { display: flex; gap: .35rem; }
+.dots i { width: .65rem; height: .65rem; border-radius: 50%; background: var(--line-2); display: block; }
+.win-title { font-size: .8rem; color: var(--muted); font-weight: 500; flex: 1; text-align: center; margin-right: 2.6rem; }
+.app { display: grid; grid-template-columns: 9.5rem 1fr; min-height: 21rem; }
+@media (max-width: 560px) { .app { grid-template-columns: 1fr; min-height: 0; } .app .app-side { display: none; } }
+.app-side { border-right: 1px solid var(--line); padding: 1rem .75rem; display: grid; gap: .2rem; align-content: start; background: #fafcfb; }
+.app-side .item { display: flex; align-items: center; gap: .5rem; font-size: .8rem; color: var(--muted); padding: .4rem .55rem; border-radius: 7px; }
+.app-side .item.on { background: var(--accent-soft); color: var(--accent); font-weight: 600; }
+.app-side .item i { width: .5rem; height: .5rem; border-radius: 2px; background: currentColor; opacity: .55; display: block; }
+.app-main { padding: 1.1rem 1.2rem; display: grid; gap: 1rem; align-content: start; min-width: 0; }
+.app-head { display: flex; justify-content: space-between; align-items: center; gap: .75rem; flex-wrap: wrap; }
+.app-head h4 { font-size: 1.05rem; font-weight: 700; letter-spacing: -0.02em; }
+.tag-sample { font-family: var(--f-mono); font-size: .66rem; letter-spacing: .08em; text-transform: uppercase; color: var(--flag-ink); background: var(--flag-soft); border: 1px solid #f3df8f; border-radius: 5px; padding: .15rem .45rem; white-space: nowrap; }
+.tiles { display: grid; grid-template-columns: repeat(3, 1fr); gap: .6rem; }
+.tile { border: 1px solid var(--line); border-radius: 10px; padding: .6rem .7rem; display: grid; gap: .1rem; }
+.tile small { font-size: .7rem; color: var(--muted); }
+.tile strong { font-family: var(--f-display); font-size: 1.2rem; font-weight: 700; letter-spacing: -0.02em; font-variant-numeric: tabular-nums; }
+.tile.warn strong { color: var(--amt); }
+.rows { border: 1px solid var(--line); border-radius: 10px; overflow: hidden; font-size: .78rem; }
+.r { display: grid; grid-template-columns: 4.2rem 1fr auto; gap: .6rem; align-items: center; padding: .5rem .7rem; border-bottom: 1px solid var(--line); }
+.r:last-child { border-bottom: 0; }
+.r.h { background: #f8faf9; color: var(--muted); font-family: var(--f-mono); font-size: .64rem; text-transform: uppercase; letter-spacing: .07em; }
+.r .id { font-family: var(--f-mono); color: var(--muted); font-size: .72rem; }
+.r .nm { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-weight: 500; }
+.st { font-size: .68rem; font-weight: 600; border-radius: 999px; padding: .12rem .5rem; white-space: nowrap; }
+.st.done { color: var(--ok); background: var(--ok-soft); }
+.st.sched { color: var(--accent); background: var(--accent-soft); }
+.st.need { color: var(--amt); background: var(--amt-soft); }
 
-/* services */
-.services { display: grid; gap: 1.25rem; padding: 0; margin: 0; list-style: none; }
-@media (min-width: 820px) { .services { grid-template-columns: repeat(3, 1fr); } }
-.service { background: var(--surface); border: 1px solid var(--rule); border-radius: 12px; padding: 1.5rem; display: grid; gap: .75rem; align-content: start; }
-.service-icon { width: 2.5rem; height: 2.5rem; border-radius: 8px; background: var(--accent-soft); display: grid; place-items: center; }
-.service h3 { font-size: 1.2rem; font-weight: 700; }
-.service p { color: var(--muted); font-size: .98rem; }
-.service ul { margin: .25rem 0 0; padding-left: 1.1rem; color: var(--muted); font-size: .92rem; display: grid; gap: .3rem; }
-.service .featured-link { font-family: var(--f-mono); font-size: .76rem; text-transform: uppercase; letter-spacing: .06em; color: var(--accent); text-decoration: none; margin-top: .25rem; }
+.float {
+  position: absolute; background: var(--surface); border: 1px solid var(--line); border-radius: var(--r-md);
+  box-shadow: var(--shadow-lg); padding: .8rem .95rem; display: grid; gap: .35rem; font-size: .8rem; width: 17rem;
+}
+.float .ft { display: flex; align-items: center; gap: .5rem; font-weight: 600; color: var(--ink); font-size: .85rem; }
+.float .fm { font-family: var(--f-mono); font-size: .7rem; color: var(--muted); }
+.float.f1 { top: -0.5rem; right: -1rem; animation: bob 7s ease-in-out infinite; }
+.float.f2 { bottom: -1.25rem; left: -1.75rem; animation: bob 8s ease-in-out -3s infinite; }
+.pulse { width: .6rem; height: .6rem; border-radius: 50%; flex: none; position: relative; }
+.pulse.red { background: var(--miss); box-shadow: 0 0 0 4px var(--miss-soft); }
+.pulse.amber { background: var(--amt); box-shadow: 0 0 0 4px var(--amt-soft); }
+.pulse.green { background: var(--ok); box-shadow: 0 0 0 4px var(--ok-soft); }
+.chips { display: flex; flex-wrap: wrap; gap: .3rem; }
+@keyframes bob { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-8px); } }
+@media (max-width: 1039px) {
+  .float.f1 { right: .5rem; top: -1rem; }
+  .float.f2 { left: .5rem; }
+}
+@media (max-width: 640px) {
+  .stage { display: grid; gap: .75rem; padding-block: 0; }
+  .float { position: static; width: auto; animation: none; }
+}
 
-/* featured example */
-.example .wrap { display: grid; gap: 3rem; align-items: start; }
-@media (min-width: 960px) { .example .wrap { grid-template-columns: 5fr 6fr; gap: 3.5rem; } }
-.example-copy { min-width: 0; display: grid; gap: 1.5rem; }
-.example-copy h2 { font-size: clamp(1.7rem, 3.2vw, 2.25rem); font-weight: 700; }
-.example-copy > p { color: var(--muted); }
-.example-copy strong { color: var(--ink); font-weight: 600; }
-
-.steps { counter-reset: step; list-style: none; margin: 0; padding: 0; display: grid; }
-.steps li { counter-increment: step; display: grid; grid-template-columns: 3rem 1fr; gap: 1rem; padding-block: 1rem; border-bottom: 1px solid var(--rule); }
-.steps li:first-child { padding-top: 0; }
-.steps li:last-child { border-bottom: 0; }
-.steps li::before { content: counter(step); font-family: var(--f-display); font-weight: 700; font-size: 1.05rem; width: 2.25rem; height: 2.25rem; border-radius: 50%; display: grid; place-items: center; background: var(--accent-soft); color: var(--accent); }
-.steps h3 { font-size: 1.05rem; font-weight: 600; margin-bottom: .15rem; }
-.steps p { color: var(--muted); font-size: .95rem; }
-.formats { font-family: var(--f-mono); font-size: .8rem; }
-
-.report { min-width: 0; background: var(--surface); border: 1px solid var(--rule); border-radius: 12px; box-shadow: var(--shadow); overflow: hidden; margin: 0; }
-.report-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 1rem; flex-wrap: wrap; padding: 1.1rem 1.25rem; border-bottom: 1px solid var(--rule); }
-.report-head h3 { font-size: 1.05rem; font-weight: 700; }
-.files { font-family: var(--f-mono); font-size: .76rem; color: var(--muted); margin-top: .25rem; }
-.tally { display: flex; flex-wrap: wrap; gap: .5rem; padding: .9rem 1.25rem; border-bottom: 1px solid var(--rule); }
-.pill { display: inline-flex; align-items: center; gap: .4rem; font-weight: 600; border-radius: 999px; padding: .2rem .65rem; white-space: nowrap; font-size: .8rem; }
-.pill::before { content: ""; width: .5rem; height: .5rem; border-radius: 50%; background: currentColor; }
+/* pills */
+.pill { display: inline-flex; align-items: center; gap: .35rem; font-weight: 600; border-radius: 999px; padding: .15rem .55rem; white-space: nowrap; font-size: .72rem; }
+.pill::before { content: ""; width: .42rem; height: .42rem; border-radius: 50%; background: currentColor; }
 .p-miss { color: var(--miss); background: var(--miss-soft); }
 .p-dup { color: var(--dup); background: var(--dup-soft); }
 .p-amt { color: var(--amt); background: var(--amt-soft); }
+.p-ok { color: var(--ok); background: var(--ok-soft); }
+
+/* ---------- sections ---------- */
+.section { padding-block: 6rem; }
+.sec-head { display: grid; gap: 1rem; max-width: 44rem; margin-bottom: 3rem; }
+.eyebrow { font-family: var(--f-mono); font-size: .78rem; letter-spacing: .1em; text-transform: uppercase; color: var(--accent-2); font-weight: 500; }
+.sec-head h2 { font-size: clamp(2rem, 4vw, 3rem); line-height: 1.06; font-weight: 700; }
+.sec-head p { color: var(--muted); font-size: 1.12rem; max-width: 38rem; }
+
+/* bento services */
+.bento { display: grid; gap: 1rem; grid-template-columns: 1fr; }
+@media (min-width: 760px) { .bento { grid-template-columns: repeat(2, 1fr); } }
+@media (min-width: 1040px) { .bento { grid-template-columns: repeat(6, 1fr); } .b-apps { grid-column: span 4; } .b-data { grid-column: span 2; } .b-int { grid-column: span 3; } .b-mon { grid-column: span 3; } }
+@media (min-width: 760px) and (max-width: 1039px) { .b-apps { grid-column: span 2; } }
+.card {
+  position: relative; background: var(--surface); border: 1px solid var(--line); border-radius: var(--r-lg);
+  padding: 1.6rem; display: grid; gap: 1.25rem; align-content: start; overflow: hidden; min-width: 0;
+  transition: transform .25s ease, box-shadow .25s ease, border-color .25s ease;
+}
+.card:hover { transform: translateY(-3px); box-shadow: var(--shadow-lg); border-color: var(--line-2); }
+.card-top { display: grid; gap: .55rem; }
+.card-ic { width: 2.6rem; height: 2.6rem; border-radius: 12px; display: grid; place-items: center; background: var(--accent-soft); color: var(--accent); }
+.card h3 { font-size: 1.4rem; font-weight: 700; line-height: 1.15; }
+.card p { color: var(--muted); font-size: 1rem; }
+.svc-tag { justify-self: start; font-family: var(--f-mono); font-size: .74rem; letter-spacing: .1em; text-transform: uppercase; color: var(--accent); background: var(--accent-soft); border-radius: 999px; padding: .2rem .7rem; font-weight: 500; }
+.doc { display: grid; gap: .5rem; font-size: .8rem; }
+.doc-in { display: flex; align-items: center; gap: .55rem; border: 1px dashed var(--line-2); border-radius: 10px; padding: .5rem .7rem; color: var(--ink-2); }
+.doc-ic { font-family: var(--f-mono); font-size: .62rem; font-weight: 500; background: var(--miss-soft); color: var(--miss); border-radius: 4px; padding: .1rem .35rem; }
+.doc-out { border: 1px solid var(--line); border-radius: 10px; overflow: hidden; }
+.doc-out div { display: flex; justify-content: space-between; gap: .5rem; padding: .4rem .7rem; border-bottom: 1px solid var(--line); }
+.doc-out div:last-child { border-bottom: 0; }
+.doc-out span { color: var(--muted); font-family: var(--f-mono); font-size: .7rem; text-transform: uppercase; letter-spacing: .06em; }
+.doc-out b { font-weight: 600; font-variant-numeric: tabular-nums; }
+.checklist { display: grid; gap: .45rem; font-size: .82rem; }
+.ck { display: flex; align-items: center; gap: .6rem; border: 1px solid var(--line); border-radius: 10px; padding: .5rem .7rem; color: var(--ink-2); }
+.ck i { width: 1.1rem; height: 1.1rem; border-radius: 5px; border: 1.5px solid var(--line-2); display: grid; place-items: center; font-style: normal; font-size: .7rem; flex: none; }
+.ck.done i { background: var(--accent); border-color: var(--accent); color: #fff; }
+.ck.done { color: var(--muted); }
+.card .list { display: flex; flex-wrap: wrap; gap: .4rem; padding: 0; margin: 0; list-style: none; }
+.card .list li { font-size: .82rem; border: 1px solid var(--line); border-radius: 999px; padding: .2rem .65rem; color: var(--ink-2); background: #fafcfb; }
+.b-apps { background: linear-gradient(135deg, #ffffff 40%, #ecf7f2 100%); }
+.apps-inner { display: grid; gap: 1.5rem; align-items: center; }
+@media (min-width: 760px) { .apps-inner { grid-template-columns: 1fr 1fr; } }
+
+.mini-form { background: var(--surface); border: 1px solid var(--line); border-radius: var(--r-md); padding: 1rem; display: grid; gap: .65rem; box-shadow: var(--shadow-sm); font-size: .8rem; min-width: 0; }
+.mini-form .mf-h { display: flex; justify-content: space-between; align-items: center; gap: .5rem; font-weight: 600; font-size: .88rem; }
+.field { display: grid; gap: .2rem; }
+.field label { font-size: .68rem; color: var(--muted); text-transform: uppercase; letter-spacing: .06em; font-family: var(--f-mono); }
+.field div { border: 1px solid var(--line-2); border-radius: 7px; padding: .4rem .55rem; color: var(--ink-2); background: #fcfdfc; }
+.field-row { display: grid; grid-template-columns: 1fr 1fr; gap: .5rem; }
+.mf-btn { justify-self: end; background: var(--accent); color: #fff; border-radius: 7px; padding: .4rem .8rem; font-weight: 600; font-size: .78rem; }
+
+.merge { border: 1px solid var(--line); border-radius: var(--r-md); overflow: hidden; font-size: .8rem; }
+.merge .m { display: flex; justify-content: space-between; gap: .5rem; padding: .5rem .7rem; border-bottom: 1px solid var(--line); }
+.merge .m:last-child { border-bottom: 0; background: var(--ok-soft); color: var(--ok); font-weight: 600; }
+.merge .m s { color: var(--muted); }
+.merge .src { font-family: var(--f-mono); font-size: .7rem; color: var(--muted); white-space: nowrap; }
+
+.flow { display: flex; align-items: center; gap: .4rem; flex-wrap: wrap; }
+.node { border: 1px solid var(--line-2); background: #fafcfb; border-radius: 10px; padding: .45rem .7rem; font-size: .8rem; font-weight: 500; display: inline-flex; align-items: center; gap: .4rem; }
+.node i { width: .5rem; height: .5rem; border-radius: 2px; display: block; }
+.arrow { color: var(--muted); font-family: var(--f-mono); font-size: .8rem; display: inline-flex; align-items: center; gap: .25rem; }
+.arrow span { font-size: .68rem; background: var(--accent-soft); color: var(--accent); border-radius: 999px; padding: .05rem .45rem; }
+
+.alerts { display: grid; gap: .5rem; }
+.alert { display: flex; align-items: center; gap: .65rem; border: 1px solid var(--line); border-radius: 10px; padding: .55rem .7rem; font-size: .82rem; min-width: 0; }
+.alert .at { font-weight: 500; flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.alert time { font-family: var(--f-mono); font-size: .7rem; color: var(--muted); white-space: nowrap; }
+
+/* ---------- examples ---------- */
+.examples { background: var(--surface); border-block: 1px solid var(--line); }
+.ex { display: grid; gap: 3rem; align-items: center; }
+.ex + .ex { margin-top: 6rem; }
+@media (min-width: 1040px) { .ex { grid-template-columns: 1fr 1.15fr; gap: 4.5rem; } .ex.flip .ex-copy { order: 2; } }
+.ex-copy { display: grid; gap: 1.25rem; min-width: 0; }
+.ex-copy h3 { font-size: clamp(1.7rem, 3vw, 2.3rem); line-height: 1.1; font-weight: 700; }
+.ex-copy > p { color: var(--muted); font-size: 1.08rem; }
+.ex-copy strong { color: var(--ink); font-weight: 600; }
+.ex-label { display: inline-flex; justify-self: start; align-items: center; gap: .45rem; font-family: var(--f-mono); font-size: .75rem; text-transform: uppercase; letter-spacing: .08em; color: var(--accent); background: var(--accent-soft); border-radius: 999px; padding: .25rem .7rem; }
+.ex-steps { list-style: none; margin: .5rem 0 0; padding: 0; display: grid; gap: .9rem; }
+.ex-steps li { display: grid; grid-template-columns: 1.9rem 1fr; gap: .8rem; align-items: start; }
+.ex-steps li b { width: 1.9rem; height: 1.9rem; border-radius: 50%; display: grid; place-items: center; font-family: var(--f-display); font-size: .9rem; background: var(--ink); color: #fff; }
+.ex-steps h4 { font-size: 1.02rem; font-weight: 650; letter-spacing: -0.01em; }
+.ex-steps p { color: var(--muted); font-size: .95rem; }
+
+.panel { background: var(--surface); border: 1px solid var(--line); border-radius: var(--r-lg); box-shadow: var(--shadow-lg); overflow: hidden; min-width: 0; margin: 0; }
+.panel-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 1rem; flex-wrap: wrap; padding: 1.1rem 1.25rem; border-bottom: 1px solid var(--line); }
+.panel-head h4 { font-size: 1.05rem; font-weight: 700; letter-spacing: -0.015em; }
+.files { font-family: var(--f-mono); font-size: .74rem; color: var(--muted); margin-top: .2rem; }
+.tally { display: flex; flex-wrap: wrap; gap: .45rem; padding: .85rem 1.25rem; border-bottom: 1px solid var(--line); background: #fafcfb; }
 .table-scroll { overflow-x: auto; }
-table { width: 100%; border-collapse: collapse; font-size: .875rem; min-width: 34rem; }
-th { text-align: left; font-family: var(--f-mono); font-weight: 500; font-size: .7rem; letter-spacing: .07em; text-transform: uppercase; color: var(--muted); padding: .65rem 1.25rem .5rem; border-bottom: 1px solid var(--rule); }
-td { padding: .85rem 1.25rem; border-bottom: 1px solid var(--rule); vertical-align: top; }
+table { width: 100%; border-collapse: collapse; font-size: .86rem; min-width: 34rem; }
+th { text-align: left; font-family: var(--f-mono); font-weight: 500; font-size: .67rem; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); padding: .7rem 1.25rem .5rem; border-bottom: 1px solid var(--line); }
+td { padding: .85rem 1.25rem; border-bottom: 1px solid var(--line); vertical-align: top; }
 tr:last-child td { border-bottom: 0; }
+tbody tr { transition: background .15s ease; }
+tbody tr:hover { background: #f7faf8; }
 td.num, th.num { text-align: right; font-variant-numeric: tabular-nums; font-family: var(--f-mono); white-space: nowrap; }
 .job { font-weight: 600; }
-.job-id { font-family: var(--f-mono); font-size: .78rem; color: var(--muted); display: block; font-weight: 400; }
-.src { font-family: var(--f-mono); font-size: .74rem; color: var(--muted); line-height: 1.5; }
-.src b { color: var(--ink); font-weight: 500; }
-.diff { color: var(--amt); display: block; font-size: .74rem; }
-.report-foot { padding: .75rem 1.25rem; font-size: .8rem; color: var(--muted); background: var(--bg); border-top: 1px solid var(--rule); }
+.job-id { font-family: var(--f-mono); font-size: .74rem; color: var(--muted); display: block; font-weight: 400; }
+.srcs { font-family: var(--f-mono); font-size: .72rem; color: var(--muted); line-height: 1.5; }
+.srcs b { color: var(--ink); font-weight: 500; }
+.diff { color: var(--amt); display: block; font-size: .72rem; }
+.panel-foot { padding: .7rem 1.25rem; font-size: .78rem; color: var(--muted); background: #fafcfb; border-top: 1px solid var(--line); }
 
-/* about */
-.about .wrap { display: grid; gap: 2rem; }
-@media (min-width: 860px) { .about .wrap { grid-template-columns: 16rem 1fr; gap: 3rem; } }
-.about h2 { font-size: clamp(1.6rem, 3vw, 2rem); font-weight: 700; }
-.about-body { min-width: 0; max-width: 42rem; display: grid; gap: 1rem; }
-.about-body p { font-size: 1.15rem; line-height: 1.65; }
-.about-body .sig { color: var(--muted); font-size: .95rem; }
+.feed { list-style: none; margin: 0; padding: 0; }
+.feed li { display: grid; grid-template-columns: auto 1fr auto; gap: .2rem .9rem; align-items: start; padding: 1rem 1.25rem; border-bottom: 1px solid var(--line); }
+.feed li:last-child { border-bottom: 0; }
+.feed .pulse { margin-top: .4rem; grid-row: span 2; }
+.feed .t { font-weight: 600; font-size: .95rem; min-width: 0; }
+.feed .m { grid-column: 2; font-family: var(--f-mono); font-size: .74rem; color: var(--muted); overflow-wrap: anywhere; }
+.feed time { font-family: var(--f-mono); font-size: .72rem; color: var(--muted); white-space: nowrap; grid-row: 1; grid-column: 3; }
 
-/* contact band */
-.pilot { padding-block: 4.5rem; background: var(--accent); color: var(--bg); }
-.pilot .wrap { display: grid; gap: 1.5rem; }
-@media (min-width: 860px) { .pilot .wrap { grid-template-columns: 1fr auto; align-items: end; gap: 3rem; } }
-.pilot h2 { font-size: clamp(1.8rem, 3.6vw, 2.5rem); font-weight: 800; }
-.pilot p { max-width: 38rem; opacity: .9; margin-top: .75rem; font-size: 1.1rem; }
-.contact { display: grid; gap: .5rem; justify-items: start; min-width: 0; }
-.contact-label { font-family: var(--f-mono); font-size: .75rem; text-transform: uppercase; letter-spacing: .08em; opacity: .8; }
-.email { color: var(--bg); font-family: var(--f-display); font-weight: 700; font-size: clamp(1.25rem, 2.6vw, 1.6rem); text-decoration: none; border-bottom: 2px solid currentColor; user-select: all; overflow-wrap: anywhere; }
-.email:hover { opacity: .85; }
+/* ---------- process ---------- */
+.steps3 { display: grid; gap: 1rem; counter-reset: s; }
+@media (min-width: 900px) { .steps3 { grid-template-columns: repeat(3, 1fr); } }
+.step { position: relative; border: 1px solid var(--line); border-radius: var(--r-lg); padding: 1.75rem 1.6rem; background: var(--surface); display: grid; gap: .75rem; align-content: start; }
+.step-n { font-family: var(--f-mono); font-size: .78rem; color: var(--accent-2); letter-spacing: .08em; }
+.step h3 { font-size: 1.5rem; font-weight: 700; }
+.step p { color: var(--muted); }
+.step .bar { height: 4px; border-radius: 4px; background: var(--line); overflow: hidden; margin-top: .5rem; }
+.step .bar i { display: block; height: 100%; background: linear-gradient(90deg, var(--accent), var(--mint)); border-radius: 4px; }
 
-footer { padding-block: 2rem; color: var(--muted); font-size: .85rem; }
-footer .wrap { display: flex; justify-content: space-between; flex-wrap: wrap; gap: .5rem 2rem; }
+/* ---------- about ---------- */
+.about-grid { display: grid; gap: 2.5rem; align-items: start; }
+@media (min-width: 900px) { .about-grid { grid-template-columns: 1fr 1.3fr; gap: 5rem; } }
+.about-grid h2 { font-size: clamp(2rem, 4vw, 3rem); line-height: 1.06; font-weight: 700; }
+.about-body { display: grid; gap: 1.25rem; max-width: 40rem; }
+.about-body p { font-size: 1.2rem; line-height: 1.6; color: var(--ink-2); }
+.about-body .principles { display: grid; gap: .75rem; padding: 0; margin: .5rem 0 0; list-style: none; }
+.about-body .principles li { display: flex; gap: .7rem; align-items: baseline; color: var(--muted); font-size: 1rem; }
+.about-body .principles li::before { content: ""; flex: none; width: .5rem; height: .5rem; border-radius: 2px; background: var(--accent-2); transform: translateY(-.1rem); }
+.sig { font-family: var(--f-display); font-weight: 600; font-size: 1.05rem; color: var(--ink); }
+.sig span { color: var(--muted); font-weight: 500; font-family: var(--f-body); font-size: .95rem; }
 
-@media (prefers-reduced-motion: reduce) { .btn { transition: none; } }
+/* ---------- contact ---------- */
+.contact { padding-block: 2rem 6rem; }
+.cta-card {
+  position: relative; overflow: hidden; isolation: isolate;
+  background: var(--night); color: var(--night-ink); border-radius: 28px;
+  padding: clamp(2rem, 5vw, 4rem);
+  display: grid; gap: 2rem;
+}
+.cta-card::before {
+  content: ""; position: absolute; inset: 0; z-index: -1;
+  background:
+    radial-gradient(40rem 22rem at 90% 0%, rgba(127,224,189,.28), transparent 60%),
+    radial-gradient(30rem 20rem at 0% 100%, rgba(255,217,90,.14), transparent 60%);
+}
+.cta-card::after {
+  content: ""; position: absolute; inset: 0; z-index: -1; opacity: .5;
+  background-image: linear-gradient(to right, rgba(255,255,255,.05) 1px, transparent 1px), linear-gradient(to bottom, rgba(255,255,255,.05) 1px, transparent 1px);
+  background-size: 56px 56px;
+  -webkit-mask-image: radial-gradient(circle at 80% 20%, #000, transparent 70%);
+  mask-image: radial-gradient(circle at 80% 20%, #000, transparent 70%);
+}
+@media (min-width: 900px) { .cta-card { grid-template-columns: 1.3fr 1fr; align-items: end; } }
+.cta-card h2 { color: #fff; font-size: clamp(2.1rem, 4.6vw, 3.4rem); line-height: 1.04; font-weight: 750; }
+.cta-card p { color: var(--night-muted); font-size: 1.12rem; max-width: 34rem; margin-top: 1rem; }
+.cta-box { background: rgba(255,255,255,.06); border: 1px solid rgba(255,255,255,.12); border-radius: var(--r-lg); padding: 1.4rem; display: grid; gap: 1rem; min-width: 0; }
+.cta-box small { font-family: var(--f-mono); font-size: .72rem; letter-spacing: .1em; text-transform: uppercase; color: var(--night-muted); }
+.email-line { display: flex; flex-wrap: wrap; align-items: center; gap: .6rem; }
+.email { font-family: var(--f-display); font-weight: 700; font-size: clamp(1.25rem, 2.6vw, 1.6rem); color: #fff; text-decoration: none; overflow-wrap: anywhere; letter-spacing: -0.02em; }
+.email:hover { color: var(--mint); }
+.copy { background: rgba(255,255,255,.1); color: #fff; border: 1px solid rgba(255,255,255,.18); border-radius: 999px; padding: .35rem .8rem; font: 600 .8rem var(--f-body); cursor: pointer; transition: background .15s ease; }
+.copy:hover { background: rgba(255,255,255,.18); }
+.btn-light { background: #fff; color: var(--night); justify-self: start; }
+.btn-light:hover { transform: translateY(-1px); }
+.pilot-note { display: flex; gap: .6rem; align-items: baseline; font-size: .92rem; color: var(--night-muted); }
+.pilot-note::before { content: ""; flex: none; width: .5rem; height: .5rem; border-radius: 50%; background: var(--flag); transform: translateY(-.05rem); }
+
+footer { border-top: 1px solid var(--line); padding-block: 2rem; color: var(--muted); font-size: .88rem; }
+footer .wrap { display: flex; justify-content: space-between; flex-wrap: wrap; gap: .75rem 2rem; align-items: center; }
+footer .brand { font-size: 1rem; }
+
+/* ---------- motion ---------- */
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .reveal { animation: rise linear both; animation-timeline: view(); animation-range: entry 0% entry 35%; }
+  }
+}
+@keyframes rise { from { transform: translateY(32px) scale(.985); } to { transform: none; } }
+@media (prefers-reduced-motion: no-preference) {
+  .hero-copy > * { animation: enter .7s cubic-bezier(.2,.7,.2,1) both; }
+  .hero-copy > *:nth-child(2) { animation-delay: .06s; }
+  .hero-copy > *:nth-child(3) { animation-delay: .12s; }
+  .hero-copy > *:nth-child(4) { animation-delay: .18s; }
+  .hero-copy > *:nth-child(5) { animation-delay: .24s; }
+  .stage .window { animation: enter .9s .15s cubic-bezier(.2,.7,.2,1) both; }
+}
+@keyframes enter { from { opacity: .001; transform: translateY(14px); } to { opacity: 1; transform: none; } }
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .float { animation: none !important; }
+  .card, .btn { transition: none; }
+}
 </style>
 
 </head>
 <body>
-<header class="top">
+<header class="nav" id="top">
   <div class="wrap">
-    <a class="brand" href="#" aria-label="Cluvane Technologies home">
-      <svg width="28" height="28" viewBox="0 0 28 28" aria-hidden="true">
-        <rect x="1" y="1" width="26" height="26" rx="6" fill="var(--accent)"/>
-        <path d="M7 10h9M7 14h14M7 18h7" stroke="var(--bg)" stroke-width="2.2" stroke-linecap="round"/>
-        <circle cx="20" cy="18" r="2.4" fill="var(--flag)"/>
-      </svg>
+    <a class="brand" href="#top" aria-label="Cluvane Technologies home">
+      <svg width="30" height="30" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="8" fill="#0f6b55"/><path d="M8 11h10M8 16h16M8 21h8" stroke="#fff" stroke-width="2.6" stroke-linecap="round"/><circle cx="23" cy="21" r="2.8" fill="#ffd95a"/></svg>
       Cluvane <span>Technologies</span>
     </a>
-    <nav class="nav" aria-label="Sections">
-      <a href="#services">Services</a>
-      <a href="#example">Example</a>
-      <a class="nav-cta" href="#contact">Get in touch</a>
+    <nav class="nav-links" aria-label="Sections">
+      <a class="hide-sm" href="#services">Services</a>
+      <a class="hide-sm" href="#work">Examples</a>
+      <a class="hide-sm" href="#process">Process</a>
+      <a class="hide-sm" href="#about">About</a>
+      <a class="btn btn-primary btn-sm" href="#contact">Start a project</a>
     </nav>
   </div>
 </header>
 
 <main>
+  <!-- HERO -->
   <section class="hero">
-    <div class="wrap">
+    <div class="wrap hero-grid">
       <div class="hero-copy">
-        <p class="eyebrow">Data tools &amp; automation</p>
-        <h1>Dependable tools for <em>messy</em> business data.</h1>
-        <p class="lede">Cluvane builds small tools, integrations, automations and monitoring that check your records, catch what's missing, and tell you when something needs a look. Each one does one job well and shows its work.</p>
-        <div class="cta-row">
-          <a class="btn" href="#contact">Talk about a project</a>
-          <a class="link-arrow" href="#example">See an example →</a>
+        <span class="kicker"><b>Cluvane</b> Software, automation &amp; data services for small businesses</span>
+        <h1>Practical software for the work your <span class="hl">off-the-shelf</span> tools don't cover.</h1>
+        <p class="hero-sub">Custom apps, automated workflows, cleaner data, and honest advice on the tools you use. Built around how your business actually runs.</p>
+        <div class="hero-cta">
+          <a class="btn btn-primary" href="#contact">Start a project
+            <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </a>
+          <a class="btn btn-ghost" href="#work">See example work</a>
+        </div>
+        <div class="hero-note">
+          <span><svg width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8.5l3 3 7-7" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>Works with the files and tools you already use</span>
+          <span><svg width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8.5l3 3 7-7" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>Written plan and quote before work starts</span>
         </div>
       </div>
 
-      <figure class="feed" aria-label="Sample alerts">
-        <div class="feed-head">
-          <h2>This morning's checks</h2>
-          <span class="sample-tag">Sample</span>
-        </div>
-        <ol>
-          <li>
-            <span class="dot miss" aria-hidden="true"></span>
-            <span class="feed-title">Daily sales file didn't arrive</span>
-            <span class="feed-meta">sales_2026-11-28.csv · expected by 7:00 AM</span>
-          </li>
-          <li>
-            <span class="dot amt" aria-hidden="true"></span>
-            <span class="feed-title">Jobs vs. invoices: 4 items to review</span>
-            <span class="feed-meta">2 no invoice · 1 duplicate · 1 amount differs</span>
-          </li>
-          <li>
-            <span class="dot ok" aria-hidden="true"></span>
-            <span class="feed-title">Scheduling feed back to normal</span>
-            <span class="feed-meta">186 rows synced · 0 rejected</span>
-          </li>
-        </ol>
-      </figure>
-    </div>
-  </section>
-
-  <section class="block" id="services">
-    <div class="wrap">
-      <div class="section-head">
-        <h2>What I build</h2>
-        <p>Most businesses already have the data. The trouble is that it lives in exports, spreadsheets and systems that don't talk to each other, and nobody has time to check it every day.</p>
-      </div>
-      <ul class="services">
-        <li class="service">
-          <span class="service-icon" aria-hidden="true">
-            <svg width="22" height="22" viewBox="0 0 22 22" fill="none" stroke="var(--accent)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="7" height="14" rx="1.5"/><rect x="13" y="4" width="7" height="14" rx="1.5"/><path d="M9 9h4M9 13h4"/></svg>
-          </span>
-          <h3>Data reconciliation</h3>
-          <p>Compare two sets of records that should agree, and get a list of what doesn't.</p>
-          <ul>
-            <li>Jobs vs. invoices, orders vs. payments</li>
-            <li>Missing, duplicate and mismatched items</li>
-            <li>Every flag points back to its source row</li>
-          </ul>
-          <a class="featured-link" href="#example">See the example ↓</a>
-        </li>
-        <li class="service">
-          <span class="service-icon" aria-hidden="true">
-            <svg width="22" height="22" viewBox="0 0 22 22" fill="none" stroke="var(--accent)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 2h8l4 4v14H5z"/><path d="M13 2v4h4"/><circle cx="11" cy="13" r="3.2"/><path d="M11 11.5V13l1 .8"/></svg>
-          </span>
-          <h3>File and data-feed monitoring</h3>
-          <p>Know when a file or feed you depend on is late, empty or broken, before someone notices downstream.</p>
-          <ul>
-            <li>Missing or late daily files</li>
-            <li>Feeds that stop or send bad rows</li>
-            <li>Checks on row counts and required fields</li>
-          </ul>
-        </li>
-        <li class="service">
-          <span class="service-icon" aria-hidden="true">
-            <svg width="22" height="22" viewBox="0 0 22 22" fill="none" stroke="var(--accent)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9a5 5 0 0 1 10 0c0 4 2 5 2 6H4c0-1 2-2 2-6z"/><path d="M9 18a2 2 0 0 0 4 0"/></svg>
-          </span>
-          <h3>Custom alerts and integrations</h3>
-          <p>Connect the tools you already use and get told about the things you care about.</p>
-          <ul>
-            <li>Move data between systems on a schedule</li>
-            <li>Email alerts for the conditions you choose</li>
-            <li>Small automations that replace manual steps</li>
-          </ul>
-        </li>
-      </ul>
-    </div>
-  </section>
-
-  <section class="block example" id="example">
-    <div class="wrap">
-      <div class="example-copy">
-        <p class="eyebrow">Featured example</p>
-        <h2>Find the jobs that never got invoiced.</h2>
-        <p>Bookkeepers and operations managers often export <strong>completed jobs</strong> and <strong>invoices</strong>, then compare them by hand. Cluvane does that comparison for you. You get back a list you can review, and each item points back to the original rows so you can check it.</p>
-        <ol class="steps">
-          <li><div><h3>Send two exports</h3><p>A completed-jobs export and an invoices export. <span class="formats">CSV or Excel</span></p></div></li>
-          <li><div><h3>Get a mismatch report</h3><p>Delivered within two business days.</p></div></li>
-          <li><div><h3>Fix what matters</h3><p>Work through the list, and tell me what the report missed.</p></div></li>
-        </ol>
-      </div>
-
-      <figure class="report" aria-label="Sample mismatch report">
-        <div class="report-head">
-          <div>
-            <h3>Mismatch report · November</h3>
-            <p class="files">completed_jobs_nov.csv ↔ invoices_nov.xlsx</p>
+      <div class="stage" aria-label="Sample of a custom internal tool">
+        <div class="window">
+          <div class="win-bar">
+            <div class="dots" aria-hidden="true"><i></i><i></i><i></i></div>
+            <div class="win-title">Field Ops · internal tool</div>
           </div>
-          <span class="sample-tag">Sample · invented data</span>
+          <div class="app">
+            <div class="app-side" aria-hidden="true">
+              <div class="item on"><i></i>Jobs</div>
+              <div class="item"><i></i>Invoices</div>
+              <div class="item"><i></i>Checks</div>
+              <div class="item"><i></i>Customers</div>
+              <div class="item"><i></i>Settings</div>
+            </div>
+            <div class="app-main">
+              <div class="app-head">
+                <h4>This week's jobs</h4>
+                <span class="tag-sample">Sample data</span>
+              </div>
+              <div class="tiles">
+                <div class="tile"><small>Completed</small><strong>24</strong></div>
+                <div class="tile"><small>Scheduled</small><strong>11</strong></div>
+                <div class="tile warn"><small>Not invoiced</small><strong>2</strong></div>
+              </div>
+              <div class="rows">
+                <div class="r h"><span>Job</span><span>Customer</span><span>Status</span></div>
+                <div class="r"><span class="id">J-24117</span><span class="nm">Okafor residence</span><span class="st need">Needs invoice</span></div>
+                <div class="r"><span class="id">J-24152</span><span class="nm">Linden St. duplex</span><span class="st done">Invoiced</span></div>
+                <div class="r"><span class="id">J-24189</span><span class="nm">Brightwater Dental</span><span class="st done">Invoiced</span></div>
+                <div class="r"><span class="id">J-24210</span><span class="nm">Harlow Bakery</span><span class="st sched">Thu 9:00</span></div>
+              </div>
+            </div>
+          </div>
         </div>
-        <div class="tally">
-          <span class="pill p-miss">2 no invoice</span>
-          <span class="pill p-dup">1 duplicate</span>
-          <span class="pill p-amt">1 amount differs</span>
-        </div>
-        <div class="table-scroll">
-          <table>
-            <thead>
-              <tr><th>Issue</th><th>Job</th><th class="num">Amount</th><th>Source rows</th></tr>
-            </thead>
-            <tbody>
-              <tr>
-                <td><span class="pill p-miss">No invoice</span></td>
-                <td><span class="job">Okafor residence<span class="job-id">J-24117 · water heater swap</span></span></td>
-                <td class="num">$1,840.00</td>
-                <td class="src"><b>jobs</b> row 118<br>invoices: none found</td>
-              </tr>
-              <tr>
-                <td><span class="pill p-dup">Duplicate</span></td>
-                <td><span class="job">Linden St. duplex<span class="job-id">J-24152 · panel upgrade</span></span></td>
-                <td class="num">$2,275.00 ×2</td>
-                <td class="src"><b>invoices</b> rows 61, 77<br>INV-3391, INV-3407</td>
-              </tr>
-              <tr>
-                <td><span class="pill p-amt">Amount</span></td>
-                <td><span class="job">Brightwater Dental<span class="job-id">J-24189 · rooftop unit service</span></span></td>
-                <td class="num">$960.00<span class="diff">billed $690.00</span></td>
-                <td class="src"><b>jobs</b> row 203<br><b>invoices</b> row 84</td>
-              </tr>
-              <tr>
-                <td><span class="pill p-miss">No invoice</span></td>
-                <td><span class="job">Reyes kitchen<span class="job-id">J-24203 · disposal install</span></span></td>
-                <td class="num">$415.00</td>
-                <td class="src"><b>jobs</b> row 231<br>invoices: none found</td>
-              </tr>
-            </tbody>
-          </table>
-        </div>
-        <figcaption class="report-foot">Every job, customer and invoice number above is made up for illustration.</figcaption>
-      </figure>
-    </div>
-  </section>
 
-  <section class="block about">
-    <div class="wrap">
-      <h2>Who's behind it</h2>
-      <div class="about-body">
-        <p>I'm Craig, a developer with a background in reconciling healthcare data, where messy records are the norm. I build small, dependable tools that do one job well.</p>
-        <p class="sig">Craig · Founder, Cluvane Technologies LLC</p>
+        <div class="float f1" aria-hidden="true">
+          <div class="ft"><span class="pulse red"></span>Daily sales file didn't arrive</div>
+          <div class="fm">sales_2026-11-28.csv · due 7:00 AM</div>
+        </div>
+        <div class="float f2" aria-hidden="true">
+          <div class="ft"><span class="pulse amber"></span>Jobs vs. invoices: 4 to review</div>
+          <div class="chips"><span class="pill p-miss">2 no invoice</span><span class="pill p-dup">1 duplicate</span><span class="pill p-amt">1 amount</span></div>
+        </div>
       </div>
     </div>
   </section>
 
-  <section class="pilot" id="contact">
+  <!-- SERVICES -->
+  <section class="section" id="services">
     <div class="wrap">
-      <div>
-        <h2>Have a data problem that eats your week?</h2>
-        <p>Tell me what you're checking by hand. I'm also running a few fixed-price reconciliation pilots with bookkeepers this winter.</p>
+      <div class="sec-head reveal">
+        <span class="eyebrow">What I build</span>
+        <h2>One partner for the software and data in between.</h2>
+        <p>Most small businesses run on a few good tools plus a lot of spreadsheets, exports and copy-paste. That in-between work is where time goes and things get missed. Here is how I help.</p>
       </div>
-      <div class="contact">
-        <span class="contact-label">Get in touch</span>
-        <a class="email" href="mailto:hello@cluvanetech.com">hello@cluvanetech.com</a>
+
+      <div class="bento">
+        <article class="card b-apps reveal">
+          <div class="apps-inner">
+            <div class="card-top">
+              <span class="svc-tag">Build</span>
+              <h3>Custom software</h3>
+              <p>Small web apps built around how your team works, for the jobs your off-the-shelf software doesn't quite fit.</p>
+              <ul class="list">
+                <li>Internal tools &amp; dashboards</li><li>Customer portals</li><li>Booking &amp; intake forms</li><li>Spreadsheet-to-app</li><li>Websites</li><li>Prototypes</li>
+              </ul>
+            </div>
+            <div class="mini-form" aria-hidden="true">
+              <div class="mf-h">New service request <span class="tag-sample">Sample</span></div>
+              <div class="field"><label>Customer</label><div>Harlow Bakery</div></div>
+              <div class="field-row">
+                <div class="field"><label>Type</label><div>Repair</div></div>
+                <div class="field"><label>Preferred day</label><div>Thu, Dec 3</div></div>
+              </div>
+              <div class="field"><label>Notes</label><div>Walk-in cooler not holding temp</div></div>
+              <span class="mf-btn">Create job</span>
+            </div>
+          </div>
+        </article>
+
+        <article class="card b-data reveal">
+          <div class="card-top">
+            <span class="svc-tag">Automate</span>
+            <h3>Workflow &amp; integrations</h3>
+            <p>Connect the tools you already pay for and take the copy-paste out of your week.</p>
+            <ul class="list">
+              <li>Tool-to-tool integrations</li><li>Document processing</li><li>Automated drafting</li><li>Scheduled reports</li><li>Website help desk</li>
+            </ul>
+          </div>
+          <div class="doc" aria-hidden="true">
+            <div class="doc-in"><span class="doc-ic">PDF</span><span>invoice_7781.pdf</span></div>
+            <div class="doc-out">
+              <div><span>Vendor</span><b>Ridgeline Supply</b></div>
+              <div><span>Total</span><b>$1,206.40</b></div>
+              <div><span>Due</span><b>Dec 15</b></div>
+            </div>
+          </div>
+        </article>
+
+        <article class="card b-int reveal">
+          <div class="card-top">
+            <span class="svc-tag">Data</span>
+            <h3>Cleanup, reconciliation &amp; insight</h3>
+            <p>Get your records clean, matched across systems, and watched, so problems surface before they cost you.</p>
+            <ul class="list">
+              <li>Cleanup &amp; remediation</li><li>System migrations</li><li>Reconciliation &amp; audits</li><li>Reporting</li><li>Monitoring &amp; alerts</li>
+            </ul>
+          </div>
+          <div class="merge" aria-hidden="true">
+            <div class="m"><s>ACME Plumbing</s><span class="src">crm row 88</span></div>
+            <div class="m"><s>Acme Plumbing LLC</s><span class="src">billing row 412</span></div>
+            <div class="m"><span>Merged: Acme Plumbing LLC</span><span>✓</span></div>
+          </div>
+        </article>
+
+        <article class="card b-mon reveal">
+          <div class="card-top">
+            <span class="svc-tag">Advise</span>
+            <h3>Technology help</h3>
+            <p>A practical second opinion on your tools and processes, plus the setup and support to make changes stick.</p>
+            <ul class="list">
+              <li>Process review</li><li>Software selection &amp; setup</li><li>Documentation &amp; training</li><li>Ongoing support</li>
+            </ul>
+          </div>
+          <div class="checklist" aria-hidden="true">
+            <div class="ck done"><i>✓</i>Map how invoices get created today</div>
+            <div class="ck done"><i>✓</i>Flag steps done twice</div>
+            <div class="ck"><i></i>Recommend what to automate first</div>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- EXAMPLES -->
+  <section class="section examples" id="work">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <span class="eyebrow">Example work</span>
+        <h2>What it looks like in practice.</h2>
+        <p>Two examples of the kind of thing I build. The data shown is invented.</p>
+      </div>
+
+      <div class="ex">
+        <div class="ex-copy reveal">
+          <span class="ex-label">Data reconciliation</span>
+          <h3>Find the jobs that never got invoiced.</h3>
+          <p>Bookkeepers often export <strong>completed jobs</strong> and <strong>invoices</strong>, then compare them by hand. This does the comparison for you and returns a list you can review. Each item points back to the original rows so you can check it.</p>
+          <ol class="ex-steps">
+            <li><b>1</b><div><h4>Send two exports</h4><p>Completed jobs and invoices, as CSV or Excel.</p></div></li>
+            <li><b>2</b><div><h4>Get a mismatch report</h4><p>Delivered within two business days.</p></div></li>
+            <li><b>3</b><div><h4>Fix what matters</h4><p>Work through the list, and tell me what it missed.</p></div></li>
+          </ol>
+        </div>
+
+        <figure class="panel reveal" aria-label="Sample mismatch report">
+          <div class="panel-head">
+            <div>
+              <h4>Mismatch report · November</h4>
+              <p class="files">completed_jobs_nov.csv ↔ invoices_nov.xlsx</p>
+            </div>
+            <span class="tag-sample">Sample · invented data</span>
+          </div>
+          <div class="tally">
+            <span class="pill p-miss">2 no invoice</span>
+            <span class="pill p-dup">1 duplicate</span>
+            <span class="pill p-amt">1 amount differs</span>
+          </div>
+          <div class="table-scroll">
+            <table>
+              <thead><tr><th>Issue</th><th>Job</th><th class="num">Amount</th><th>Source rows</th></tr></thead>
+              <tbody>
+                <tr><td><span class="pill p-miss">No invoice</span></td><td><span class="job">Okafor residence<span class="job-id">J-24117 · water heater swap</span></span></td><td class="num">$1,840.00</td><td class="srcs"><b>jobs</b> row 118<br>invoices: none found</td></tr>
+                <tr><td><span class="pill p-dup">Duplicate</span></td><td><span class="job">Linden St. duplex<span class="job-id">J-24152 · panel upgrade</span></span></td><td class="num">$2,275.00 ×2</td><td class="srcs"><b>invoices</b> rows 61, 77<br>INV-3391, INV-3407</td></tr>
+                <tr><td><span class="pill p-amt">Amount</span></td><td><span class="job">Brightwater Dental<span class="job-id">J-24189 · rooftop unit service</span></span></td><td class="num">$960.00<span class="diff">billed $690.00</span></td><td class="srcs"><b>jobs</b> row 203<br><b>invoices</b> row 84</td></tr>
+                <tr><td><span class="pill p-miss">No invoice</span></td><td><span class="job">Reyes kitchen<span class="job-id">J-24203 · disposal install</span></span></td><td class="num">$415.00</td><td class="srcs"><b>jobs</b> row 231<br>invoices: none found</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <figcaption class="panel-foot">Every job, customer and invoice number above is made up for illustration.</figcaption>
+        </figure>
+      </div>
+
+      <div class="ex flip">
+        <div class="ex-copy reveal">
+          <span class="ex-label">Monitoring &amp; alerts</span>
+          <h3>A short list each morning of what needs a look.</h3>
+          <p>Scheduled checks run before your day starts. They look for files that didn't arrive, feeds that stopped or sent bad rows, and reconciliations with open items. You get one short summary instead of discovering problems at month-end.</p>
+          <ol class="ex-steps">
+            <li><b>1</b><div><h4>Pick what to watch</h4><p>Files, feeds, totals, or anything you check by hand today.</p></div></li>
+            <li><b>2</b><div><h4>Set the rules</h4><p>When it's due, what counts as wrong, and who should hear about it.</p></div></li>
+            <li><b>3</b><div><h4>Get the summary</h4><p>By email each morning, with a link back to the details.</p></div></li>
+          </ol>
+        </div>
+
+        <figure class="panel reveal" aria-label="Sample morning checks summary">
+          <div class="panel-head">
+            <div>
+              <h4>This morning's checks</h4>
+              <p class="files">Monday · 6 checks ran · 3 need attention</p>
+            </div>
+            <span class="tag-sample">Sample</span>
+          </div>
+          <ol class="feed">
+            <li><span class="pulse red"></span><span class="t">Daily sales file didn't arrive</span><time>7:00 AM</time><span class="m">sales_2026-11-28.csv · expected by 7:00 AM</span></li>
+            <li><span class="pulse amber"></span><span class="t">Jobs vs. invoices: 4 items to review</span><time>6:30 AM</time><span class="m">2 no invoice · 1 duplicate · 1 amount differs</span></li>
+            <li><span class="pulse amber"></span><span class="t">Customer list: 3 possible duplicates</span><time>6:15 AM</time><span class="m">matched on phone number and address</span></li>
+            <li><span class="pulse green"></span><span class="t">Scheduling feed back to normal</span><time>6:05 AM</time><span class="m">186 rows synced · 0 rejected</span></li>
+          </ol>
+          <figcaption class="panel-foot">File names, times and counts are invented for illustration.</figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <!-- PROCESS -->
+  <section class="section" id="process">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <span class="eyebrow">How we work together</span>
+        <h2>Start small, ship something useful, keep it running.</h2>
+      </div>
+      <div class="steps3">
+        <div class="step reveal">
+          <span class="step-n">STEP 01</span>
+          <h3>Discover</h3>
+          <p>A short call and a look at your current files and tools. You get a written plan and a quote before any work starts.</p>
+          <div class="bar" aria-hidden="true"><i style="width:33%"></i></div>
+        </div>
+        <div class="step reveal">
+          <span class="step-n">STEP 02</span>
+          <h3>Build</h3>
+          <p>I build in small pieces and show you working software early, using your real data wherever possible.</p>
+          <div class="bar" aria-hidden="true"><i style="width:66%"></i></div>
+        </div>
+        <div class="step reveal">
+          <span class="step-n">STEP 03</span>
+          <h3>Support</h3>
+          <p>After launch I keep it running, with fixes, small changes and monitoring so problems surface early.</p>
+          <div class="bar" aria-hidden="true"><i style="width:100%"></i></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ABOUT -->
+  <section class="section" id="about" style="padding-top:2rem">
+    <div class="wrap about-grid">
+      <div class="reveal">
+        <span class="eyebrow">Who's behind it</span>
+        <h2 style="margin-top:1rem">A developer who's at home in messy records.</h2>
+      </div>
+      <div class="about-body reveal">
+        <p>I'm Craig. My background is in reconciling healthcare data, where messy records are the norm. Now I build small, dependable software for businesses that have outgrown spreadsheets but don't need an enterprise system.</p>
+        <ul class="principles">
+          <li>Every result shows its work, so you can check it.</li>
+          <li>Tools are sized to the problem, not the other way around.</li>
+          <li>You talk to the person who builds it.</li>
+        </ul>
+        <p class="sig">Craig <span>· Founder, Cluvane Technologies LLC</span></p>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section class="contact" id="contact">
+    <div class="wrap">
+      <div class="cta-card reveal">
+        <div>
+          <h2>What are you still doing by hand?</h2>
+          <p>Tell me about the spreadsheet, export or manual check that eats your week. I'll tell you honestly whether software can help.</p>
+        </div>
+        <div class="cta-box">
+          <small>Email</small>
+          <div class="email-line">
+            <a class="email" id="email" href="mailto:hello@cluvanetech.com">hello@cluvanetech.com</a>
+            <button class="copy" id="copy-email" type="button">Copy</button>
+          </div>
+          <span class="pilot-note">Now booking a few fixed-price pilot projects this winter.</span>
+          <a class="btn btn-light" href="mailto:hello@cluvanetech.com?subject=Project%20inquiry">Start a project
+            <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </a>
+        </div>
       </div>
     </div>
   </section>
@@ -384,9 +743,34 @@ footer .wrap { display: flex; justify-content: space-between; flex-wrap: wrap; g
 
 <footer>
   <div class="wrap">
-    <span>© 2026 Cluvane Technologies LLC</span>
+    <a class="brand" href="#top">
+      <svg width="24" height="24" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="8" fill="#0f6b55"/><path d="M8 11h10M8 16h16M8 21h8" stroke="#fff" stroke-width="2.6" stroke-linecap="round"/><circle cx="23" cy="21" r="2.8" fill="#ffd95a"/></svg>
+      Cluvane <span>Technologies</span>
+    </a>
     <span>Based in Richmond, Virginia · working with clients anywhere</span>
+    <span>© 2026 Cluvane Technologies LLC</span>
   </div>
 </footer>
+
+<script>
+(function () {
+  var nav = document.querySelector('.nav');
+  function onScroll() { if (nav) nav.classList.toggle('scrolled', window.scrollY > 8); }
+  window.addEventListener('scroll', onScroll, { passive: true }); onScroll();
+
+  var btn = document.getElementById('copy-email');
+  if (btn) btn.addEventListener('click', function () {
+    var text = 'hello@cluvanetech.com';
+    function done() { btn.textContent = 'Copied'; setTimeout(function () { btn.textContent = 'Copy'; }, 1600); }
+    function fallback() {
+      var el = document.getElementById('email'), r = document.createRange();
+      r.selectNodeContents(el); var s = window.getSelection(); s.removeAllRanges(); s.addRange(r);
+      btn.textContent = 'Selected';
+      setTimeout(function () { btn.textContent = 'Copy'; }, 1600);
+    }
+    try { navigator.clipboard.writeText(text).then(done, fallback); } catch (e) { fallback(); }
+  });
+})();
+</script>
 </body>
 </html>
