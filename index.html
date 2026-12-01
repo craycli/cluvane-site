@@ -436,9 +436,6 @@ footer .brand { font-size: 1rem; }
 .weave-div { overflow: hidden; height: clamp(64px, 8vw, 104px); margin-top: -2rem; }
 .weave-div img { display: block; height: 100%; width: auto; max-width: none; }
 .weave-div + footer { border-top: 0; padding-top: 1rem; }
-.cta-card { --braid: 24px; padding-left: calc(var(--braid) + clamp(1.4rem, 4vw, 3.4rem)); }
-.braid-edge { position: absolute; left: 0; top: 0; bottom: 0; width: var(--braid); background: url(assets/braid-tile.svg) repeat-y 0 0 / var(--braid) calc(var(--braid) * 1.5); }
-@media (min-width: 700px) { .cta-card { --braid: 64px; } }
 
 /* ---------- motion ---------- */
 @supports (animation-timeline: view()) {
@@ -629,7 +626,6 @@ footer .brand { font-size: 1rem; }
   <section class="contact" id="contact">
     <div class="wrap">
       <div class="cta-card reveal">
-        <span class="braid-edge" aria-hidden="true"></span>
         <div class="cta-left">
           <h2>Tell us what you're working on.</h2>
           <p>A new website, an app idea, systems that need connecting, or something that isn't on any list. Answer one quick question and we'll draft the first email for you, or just write to us directly.</p>
