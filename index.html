@@ -146,8 +146,7 @@ body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-a
 }
 .kicker b { background: var(--accent-soft); color: var(--accent); font-weight: 600; border-radius: 999px; padding: .1rem .55rem; font-size: .78rem; }
 .hero h1 { font-size: clamp(2.6rem, 6vw, 4.4rem); line-height: 1.02; font-weight: 750; letter-spacing: -0.035em; }
-.hero h1 .hl { position: relative; white-space: nowrap; }
-.hero h1 .hl::after { content: ""; position: absolute; left: -.06em; right: -.06em; bottom: .06em; height: .32em; background: var(--flag); z-index: -1; border-radius: 3px; transform: skewX(-8deg); }
+.hero h1 .hl { white-space: nowrap; color: var(--accent); }
 .hero-sub { font-size: 1.2rem; color: var(--muted); max-width: 34rem; line-height: 1.55; }
 .hero-cta { display: flex; flex-wrap: wrap; gap: .75rem; align-items: center; }
 .hero-note { display: flex; flex-wrap: wrap; gap: .5rem 1.25rem; font-size: .9rem; color: var(--muted); }
