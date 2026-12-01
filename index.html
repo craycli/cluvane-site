@@ -433,8 +433,9 @@ footer .brand { font-size: 1rem; }
 
 
 /* ---------- weave (from the business card) ---------- */
-.weave-div { overflow: hidden; height: clamp(64px, 8vw, 104px); margin-top: -2rem; }
-.weave-div img { display: block; height: 100%; width: auto; max-width: none; }
+.weave-div { --h: clamp(64px, 8vw, 104px); display: flex; height: var(--h); width: max(66vw, calc(var(--h) * 4.75)); max-width: 100%; margin-top: -2rem; }
+.weave-div img { display: block; height: 100%; width: auto; max-width: none; flex: none; }
+.weave-div .weave-run { flex: 1; height: 100%; min-width: 0; margin-inline: -3px; position: relative; z-index: 1; }
 .weave-div + footer { border-top: 0; padding-top: 1rem; }
 
 /* ---------- motion ---------- */
@@ -664,7 +665,11 @@ footer .brand { font-size: 1rem; }
   </section>
 </main>
 
-<div class="weave-div" aria-hidden="true"><img src="assets/weave-divider.svg" alt="" width="1100" height="196"></div>
+<div class="weave-div" aria-hidden="true">
+  <img src="assets/weave-braid.svg" alt="" width="710" height="196">
+  <svg class="weave-run" viewBox="0 384 100 196" preserveAspectRatio="none"><path d="M0 396H100M0 458H100M0 500H100M0 562H100" stroke="#0f6b55" stroke-width="5" fill="none"/></svg>
+  <img src="assets/weave-ends.svg" alt="" width="210" height="196">
+</div>
 
 <footer>
   <div class="wrap">
