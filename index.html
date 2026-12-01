@@ -420,6 +420,10 @@ body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-a
 .email-line { display: flex; flex-wrap: wrap; align-items: center; gap: .6rem; }
 .email { font-family: var(--f-display); font-weight: 700; font-size: clamp(1.25rem, 2.6vw, 1.6rem); color: #fff; text-decoration: none; overflow-wrap: anywhere; letter-spacing: -0.02em; }
 .email:hover { color: var(--mint); }
+.phone { color: var(--night-muted); text-decoration: none; font-size: 1rem; margin-top: -.6rem; justify-self: start; }
+.phone:hover { color: var(--mint); }
+footer .f-contact a { color: inherit; text-decoration: none; }
+footer .f-contact a:hover { color: var(--accent); }
 .copy { background: rgba(255,255,255,.1); color: #fff; border: 1px solid rgba(255,255,255,.18); border-radius: 999px; padding: .35rem .8rem; font: 600 .8rem var(--f-body); cursor: pointer; transition: background .15s ease; }
 .copy:hover { background: rgba(255,255,255,.18); }
 .btn-light { background: #fff; color: var(--night); justify-self: start; }
@@ -633,6 +637,7 @@ footer .brand { font-size: 1rem; }
           <div class="email-line">
             <a class="email" id="email" href="mailto:hello@cluvanetech.com">hello@cluvanetech.com</a>
           </div>
+          <a class="phone" href="tel:+18042389359">Prefer to talk? Call (804) 238-9359</a>
         </div>
 
         <form class="brief" id="brief" aria-label="Start your project" novalidate>
@@ -678,6 +683,7 @@ footer .brand { font-size: 1rem; }
       <b class="bn">Cluvane <span>Technologies</span></b>
     </a>
     <span>Based in Richmond, Virginia · Working with clients anywhere</span>
+    <span class="f-contact"><a href="mailto:hello@cluvanetech.com">hello@cluvanetech.com</a> · <a href="tel:+18042389359">(804) 238-9359</a></span>
     <span>© 2026 Cluvane Technologies LLC</span>
   </div>
 </footer>
