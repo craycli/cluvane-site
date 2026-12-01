@@ -4,9 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Cluvane Technologies</title>
-<meta name="description" content="Cluvane Technologies builds custom software, automations and data tools for businesses of every kind. Tell us what's slowing you down, and we'll work out the right fix together.">
+<meta name="description" content="Cluvane Technologies is a small development studio. We build websites and custom apps, and connect, migrate and automate the systems behind them.">
 <meta property="og:title" content="Cluvane Technologies">
-<meta property="og:description" content="Technology that fits the way your business works.">
+<meta property="og:description" content="Websites, apps and everything in between.">
 <meta name="color-scheme" content="light">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230f6b55'/%3E%3Cpath d='M8 11h10M8 16h16M8 21h8' stroke='white' stroke-width='2.6' stroke-linecap='round'/%3E%3Ccircle cx='23' cy='21' r='2.8' fill='%23ffd95a'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -274,6 +274,13 @@ body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-a
 .prob.wild .prob-ic { background: rgba(255,255,255,.1); color: var(--mint); }
 .prob.wild a { color: var(--mint); font-weight: 600; text-decoration: none; }
 .prob.wild a:hover { text-decoration: underline; }
+.svc .prob { gap: .8rem; }
+.svc .list { display: flex; flex-wrap: wrap; gap: .4rem; padding: 0; margin: .4rem 0 0; list-style: none; }
+.svc .list li { font-size: .82rem; font-weight: 500; border: 1px solid var(--line); border-radius: 999px; padding: .2rem .65rem; color: var(--ink-2); background: #fafcfb; }
+.svc .wild { grid-column: 1 / -1; grid-template-columns: auto 1fr; align-items: center; column-gap: 1.25rem; }
+.svc .wild .prob-ic { margin-bottom: 0; }
+.svc .wild > div { display: grid; gap: .4rem; min-width: 0; }
+@media (max-width: 560px) { .svc .wild { grid-template-columns: 1fr; } }
 .after-note { margin-top: 2rem; font-size: 1.1rem; color: var(--ink-2); max-width: 44rem; }
 .after-note strong { font-weight: 600; }
 
@@ -390,7 +397,7 @@ footer .brand { font-size: 1rem; }
       Cluvane <span>Technologies</span>
     </a>
     <nav class="nav-links" aria-label="Sections">
-      <a class="hide-sm" href="#help">How We Help</a>
+      <a class="hide-sm" href="#services">What We Do</a>
       <a class="hide-sm" href="#process">How It Works</a>
       <a class="hide-sm" href="#about">About</a>
       <a class="btn btn-primary btn-sm" href="#contact">Get in Touch</a>
@@ -403,17 +410,17 @@ footer .brand { font-size: 1rem; }
   <section class="hero">
     <div class="wrap hero-grid">
       <div class="hero-copy">
-        <span class="kicker"><b>Cluvane</b> Software · Automation · Data</span>
-        <h1>Technology that fits the way <span class="hl">your business</span> works.</h1>
-        <p class="hero-sub">We build custom software, automations and data tools for businesses of every kind. Tell us what's slowing you down, and we'll work out the right fix together.</p>
+        <span class="kicker"><b>Cluvane</b> Your Technology Partner</span>
+        <h1>Websites, apps and <span class="hl">everything</span> in between.</h1>
+        <p class="hero-sub">Cluvane is a small development studio. We design and build websites, create custom apps, and connect and fix the systems behind them. Whatever you're planning, we'd like to hear about it.</p>
         <div class="hero-cta">
-          <a class="btn btn-primary" href="#contact">Tell Us What You Need
+          <a class="btn btn-primary" href="#contact">Tell Us About Your Project
             <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
           </a>
-          <a class="btn btn-ghost" href="#help">How We Help</a>
+          <a class="btn btn-ghost" href="#services">What We Do</a>
         </div>
         <div class="hero-note">
-          <span><svg width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8.5l3 3 7-7" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>Any industry, any size</span>
+          <span><svg width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8.5l3 3 7-7" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>New and unusual projects welcome</span>
           <span><svg width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8.5l3 3 7-7" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>Every project starts with a conversation</span>
         </div>
       </div>
@@ -441,68 +448,61 @@ footer .brand { font-size: 1rem; }
     </div>
   </section>
 
-  <!-- PROBLEMS -->
-  <section class="section" id="help">
+  <!-- WHAT WE DO -->
+  <section class="section" id="services">
     <div class="wrap">
       <div class="sec-head reveal">
-        <span class="eyebrow">How We Help</span>
-        <h2>Does any of this sound familiar?</h2>
-        <p>Most businesses don't need more software. They need the software, data and routines they already have to work together. That's what we do.</p>
+        <span class="eyebrow">What We Do</span>
+        <h2>If it runs on technology, we're interested.</h2>
+        <p>We're a small development studio that takes on all kinds of tech work. Here are a few things we build often. They're examples, not limits.</p>
       </div>
 
-      <div class="problems">
+      <div class="problems svc">
         <article class="prob reveal">
-          <span class="prob-ic" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 7v5l3 2"/><circle cx="12" cy="12" r="9"/></svg></span>
-          <h3>Too much is done by hand</h3>
-          <p>Re-typing, copying between spreadsheets, and checking the same things every week.</p>
+          <span class="prob-ic" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="3"/><path d="M3 9h18"/><circle cx="6" cy="6.5" r=".4"/><circle cx="8" cy="6.5" r=".4"/></svg></span>
+          <h3>Websites</h3>
+          <p>Modern, fast sites that make a strong first impression and are easy to keep up to date, from a single landing page to a full company site.</p>
+          <ul class="list"><li>Business Sites</li><li>Landing Pages</li><li>Booking &amp; Contact Forms</li><li>Domains &amp; Hosting</li></ul>
+        </article>
+        <article class="prob reveal">
+          <span class="prob-ic" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="2.5" width="12" height="19" rx="2.5"/><path d="M10.5 18.5h3"/></svg></span>
+          <h3>Apps</h3>
+          <p>Custom web apps built around how you work, whether that's a tool for your team, a portal for your customers, or a prototype of a new idea.</p>
+          <ul class="list"><li>Client Portals</li><li>Internal Tools</li><li>Dashboards</li><li>Prototypes</li></ul>
         </article>
         <article class="prob reveal">
           <span class="prob-ic" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="6" cy="12" r="3"/><circle cx="18" cy="6" r="3"/><circle cx="18" cy="18" r="3"/><path d="M9 11l6-4M9 13l6 4"/></svg></span>
-          <h3>Your tools don't talk to each other</h3>
-          <p>The same customer, order or invoice gets entered in three different places.</p>
-        </article>
-        <article class="prob reveal">
-          <span class="prob-ic" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="3"/><path d="M3 9h18M8 4v5"/></svg></span>
-          <h3>You have an idea for an app</h3>
-          <p>A portal, tracker, booking tool or dashboard you can't find off the shelf.</p>
-        </article>
-        <article class="prob reveal">
-          <span class="prob-ic" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19V9M10 19V5M16 19v-7M22 19H2"/></svg></span>
-          <h3>You can't trust your numbers</h3>
-          <p>Duplicates, gaps, and reports that don't agree with each other.</p>
-        </article>
-        <article class="prob reveal">
-          <span class="prob-ic" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 10a6 6 0 0 1 12 0c0 5 2 6 2 7H4c0-1 2-2 2-7z"/><path d="M10 20a2 2 0 0 0 4 0"/></svg></span>
-          <h3>Things slip through the cracks</h3>
-          <p>Missed follow-ups, late files, and mistakes found weeks after they happen.</p>
+          <h3>Integrations &amp; Data</h3>
+          <p>Connect the tools you already use, move data from an old system to a new one, and automate the repetitive work. This is our deepest experience, including complex healthcare data.</p>
+          <ul class="list"><li>Integrations</li><li>Data Migrations</li><li>Automations</li><li>Data Cleanup</li></ul>
         </article>
         <article class="prob wild reveal">
-          <span class="prob-ic" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.6.3-1 .9-1 1.6V14M12 17.5v.01"/></svg></span>
-          <h3>Something else entirely</h3>
-          <p>You know something should be easier but aren't sure what the fix is. That's a fine place to start. <a href="#contact">Tell us about it →</a></p>
+          <span class="prob-ic" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v3M12 18v3M3 12h3M18 12h3M5.6 5.6l2.1 2.1M16.3 16.3l2.1 2.1M5.6 18.4l2.1-2.1M16.3 7.7l2.1-2.1"/></svg></span>
+          <div>
+            <h3>Anything else tech</h3>
+            <p>A tool to set up, a tricky spreadsheet, a system nobody's tried to connect before. If it involves technology, we're glad to dig in and learn what it takes to do it well. <a href="#contact">Tell us about it →</a></p>
+          </div>
         </article>
       </div>
-
-      <p class="after-note reveal">If it involves software, data or a process you repeat, <strong>we can probably help</strong>. We'll work out the specifics with you.</p>
     </div>
   </section>
 
   <!-- CAPABILITIES -->
   <section class="marquee-sec" aria-label="Things we build">
-    <p class="marquee-label">Some of What We Build</p>
+    <p class="marquee-label">More of What We Do</p>
     <div class="marquee" aria-hidden="true">
       <div class="track">
-        <span class="chip"><i></i>Custom Apps</span><span class="chip"><i></i>Internal Tools</span><span class="chip"><i></i>Client Portals</span><span class="chip"><i></i>Dashboards</span><span class="chip"><i></i>Booking &amp; Intake Forms</span><span class="chip"><i></i>Websites</span><span class="chip"><i></i>Spreadsheet-to-App</span><span class="chip"><i></i>Prototypes</span>
-        <span class="chip dup"><i></i>Custom Apps</span><span class="chip dup"><i></i>Internal Tools</span><span class="chip dup"><i></i>Client Portals</span><span class="chip dup"><i></i>Dashboards</span><span class="chip dup"><i></i>Booking &amp; Intake Forms</span><span class="chip dup"><i></i>Websites</span><span class="chip dup"><i></i>Spreadsheet-to-App</span><span class="chip dup"><i></i>Prototypes</span>
+        <span class="chip"><i></i>Custom Apps</span><span class="chip"><i></i>Internal Tools</span><span class="chip"><i></i>Client Portals</span><span class="chip"><i></i>Dashboards</span><span class="chip"><i></i>Booking &amp; Intake Forms</span><span class="chip"><i></i>Websites</span><span class="chip"><i></i>Landing Pages</span><span class="chip"><i></i>Prototypes</span>
+        <span class="chip dup"><i></i>Custom Apps</span><span class="chip dup"><i></i>Internal Tools</span><span class="chip dup"><i></i>Client Portals</span><span class="chip dup"><i></i>Dashboards</span><span class="chip dup"><i></i>Booking &amp; Intake Forms</span><span class="chip dup"><i></i>Websites</span><span class="chip dup"><i></i>Landing Pages</span><span class="chip dup"><i></i>Prototypes</span>
       </div>
     </div>
     <div class="marquee rev" aria-hidden="true">
       <div class="track">
-        <span class="chip"><i></i>Automations</span><span class="chip"><i></i>Integrations</span><span class="chip"><i></i>Document Processing</span><span class="chip"><i></i>Data Cleanup</span><span class="chip"><i></i>System Migrations</span><span class="chip"><i></i>Reporting</span><span class="chip"><i></i>Monitoring &amp; Alerts</span><span class="chip"><i></i>Software Setup &amp; Training</span>
-        <span class="chip dup"><i></i>Automations</span><span class="chip dup"><i></i>Integrations</span><span class="chip dup"><i></i>Document Processing</span><span class="chip dup"><i></i>Data Cleanup</span><span class="chip dup"><i></i>System Migrations</span><span class="chip dup"><i></i>Reporting</span><span class="chip dup"><i></i>Monitoring &amp; Alerts</span><span class="chip dup"><i></i>Software Setup &amp; Training</span>
+        <span class="chip"><i></i>Automations</span><span class="chip"><i></i>Integrations</span><span class="chip"><i></i>API Integrations</span><span class="chip"><i></i>Data Cleanup</span><span class="chip"><i></i>System Migrations</span><span class="chip"><i></i>Reporting</span><span class="chip"><i></i>Monitoring &amp; Alerts</span><span class="chip"><i></i>Software Setup &amp; Training</span>
+        <span class="chip dup"><i></i>Automations</span><span class="chip dup"><i></i>Integrations</span><span class="chip dup"><i></i>API Integrations</span><span class="chip dup"><i></i>Data Cleanup</span><span class="chip dup"><i></i>System Migrations</span><span class="chip dup"><i></i>Reporting</span><span class="chip dup"><i></i>Monitoring &amp; Alerts</span><span class="chip dup"><i></i>Software Setup &amp; Training</span>
       </div>
     </div>
-    <p class="sr-only">Custom apps, internal tools, client portals, dashboards, booking and intake forms, websites, spreadsheet-to-app conversions, prototypes, automations, integrations, document processing, data cleanup, system migrations, reporting, monitoring and alerts, software setup and training.</p>
+    <p class="sr-only">Custom apps, internal tools, client portals, dashboards, booking and intake forms, websites, landing pages, prototypes, automations, integrations, API integrations, data cleanup, system migrations, reporting, monitoring and alerts, software setup and training.</p>
   </section>
 
   <!-- PROCESS -->
@@ -516,7 +516,7 @@ footer .brand { font-size: 1rem; }
         <div class="step reveal">
           <span class="step-n">01</span>
           <h3>Talk</h3>
-          <p>Tell us what's frustrating, slow or missing. No technical knowledge needed.</p>
+          <p>Tell us what you want to build or what isn't working. No technical knowledge needed.</p>
           <div class="bar" aria-hidden="true"><i style="width:25%"></i></div>
         </div>
         <div class="step reveal">
@@ -546,14 +546,15 @@ footer .brand { font-size: 1rem; }
     <div class="wrap about-grid">
       <div class="reveal">
         <span class="eyebrow">About Us</span>
-        <h2 style="margin-top:1rem">Small studio. Dependable work.</h2>
+        <h2 style="margin-top:1rem">Broad experience. Always learning.</h2>
       </div>
       <div class="about-body reveal">
-        <p>Cluvane Technologies is a small software studio led by Craig, a developer with a background in reconciling healthcare data, where messy records are the norm. We build practical tools that do their job well and are easy to live with.</p>
+        <p>Cluvane Technologies is a small development studio led by Craig, a developer with hands-on experience in system integrations and data migrations, including work with complex healthcare data where accuracy matters. Today we build websites, apps and the connections between them, and we're always eager to take on something new.</p>
         <ul class="principles">
-          <li>We start from your problem, not from a product to sell you.</li>
-          <li>We size the solution to the job. Sometimes that's a full app, sometimes a small fix.</li>
+          <li>We start from your goals, not from a product to sell you.</li>
+          <li>We size the work to the job, from a one-page site to a full app.</li>
           <li>You talk directly with the people building it.</li>
+          <li>Unfamiliar territory is welcome. Learning what a project needs is part of the job.</li>
         </ul>
         <p class="sig">Craig <span>· Founder, Cluvane Technologies LLC</span></p>
       </div>
@@ -566,7 +567,7 @@ footer .brand { font-size: 1rem; }
       <div class="cta-card reveal">
         <div>
           <h2>Tell us what you're working on.</h2>
-          <p>A process that takes too long, an idea for a tool, data you can't make sense of. Send a few lines and we'll reply with how we could help.</p>
+          <p>A new website, an app idea, systems that need connecting, or something that isn't on any list. Send a few lines and we'll reply with how we could help.</p>
         </div>
         <div class="cta-box">
           <small>Email</small>
