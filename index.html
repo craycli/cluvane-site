@@ -252,10 +252,13 @@ body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-a
 .picks .opt { background: var(--surface); border-radius: 999px; padding: .5rem 1rem .5rem .5rem; box-shadow: var(--shadow-sm); font-size: .92rem; }
 .picks .o-ic { border-radius: 50%; }
 @media (min-width: 1100px) { .hero-center { max-width: 64rem; } .picks { flex-wrap: nowrap; } .picks .opt { white-space: nowrap; } }
-.picked-sum { display: flex !important; flex-wrap: wrap; align-items: baseline; gap: .35rem .6rem; background: var(--bg-2); border-radius: 12px; padding: .75rem .9rem; }
-.ps-label { font-size: .8rem; color: var(--muted); font-weight: 500; }
-.ps-val { font-weight: 600; color: var(--ink); font-size: .92rem; flex: 1; min-width: 0; }
-.ps-change { font-size: .82rem; font-weight: 600; color: var(--accent); }
+.picked-sum[hidden] { display: none; }
+.picked-sum { display: flex; flex-wrap: wrap; align-items: center; gap: .4rem; margin-bottom: -.2rem; }
+.ps-label { font-size: .82rem; color: var(--muted); }
+.ps-pills { display: contents; }
+.ps-pill { font-size: .78rem; font-weight: 600; color: var(--accent); background: var(--accent-soft); border-radius: 999px; padding: .15rem .6rem; }
+.ps-change { font-size: .78rem; color: var(--muted); text-decoration: underline; text-underline-offset: 2px; margin-left: .15rem; }
+.ps-change:hover { color: var(--accent); }
 .cta-card .brief { box-shadow: none; }
 .cta-card .brief .brief-note { font-size: .78rem; margin-top: -.4rem; color: var(--muted); max-width: none; }
 .cta-left { display: grid; gap: 1.25rem; align-content: start; min-width: 0; }
@@ -626,10 +629,10 @@ footer .brand { font-size: 1rem; }
         </div>
 
         <form class="brief" id="brief" aria-label="Start your project" novalidate>
-          <div class="q picked-sum">
-            <span class="ps-label">You're asking about</span>
-            <span class="ps-val" id="picked-sum">A project (pick options at the top, or just describe it below)</span>
-            <a class="ps-change" href="#top">Change</a>
+          <div class="picked-sum" id="picked-wrap" hidden>
+            <span class="ps-label">About:</span>
+            <span class="ps-pills" id="picked-sum"></span>
+            <a class="ps-change" href="#top">change</a>
           </div>
           <fieldset class="q">
             <legend>Where are you right now?</legend>
@@ -715,7 +718,11 @@ footer .brand { font-size: 1rem; }
     }
     var sum = document.getElementById('picked-sum');
     function update() {
-      if (sum) { var ps = picked().map(function (v) { return short[v]; }); sum.textContent = ps.length ? ps.join(', ') : 'A project (pick options at the top, or just describe it below)'; }
+      if (sum) {
+        var ps = picked().map(function (v) { return short[v]; });
+        sum.innerHTML = ''; ps.forEach(function (t) { var e = document.createElement('span'); e.className = 'ps-pill'; e.textContent = t; sum.appendChild(e); });
+        document.getElementById('picked-wrap').hidden = !ps.length;
+      }
       if (!edited) msg.value = compose();
       send.href = 'mailto:hello@cluvanetech.com?subject=' + encodeURIComponent(subject()) + '&body=' + encodeURIComponent(msg.value);
     }
